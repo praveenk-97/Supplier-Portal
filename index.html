@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>VendorSetu — India Supplier Audit Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --w:#ffffff;--off:#f9f7f4;--lt:#f0ece5;--mist:#ddd7ce;--fog:#a8a09a;
+  --k:#0f0f0f;--coal:#1a1a1a;--char:#2d2d2d;--steel:#484848;--sl:#686868;
+  --o:#e85d04;--o2:#f77f00;--o3:#fca311;--opale:#fff4e6;--omid:#ffd9a0;
+  --g:#0a6e2e;--gbg:#e8f5ec;--r:#b71c1c;--rbg:#ffebee;--ab:#7b5e00;--abg:#fff8e1;
+  --bl:#0d3880;--blbg:#e8f0fe;--teal:#0e7490;--tealbg:#e0f7fa;
+  --brd:#e0d9cf;--brd2:#c8bfb4;--navy:#0d1f3c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--off);color:var(--k);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--lt)}::-webkit-scrollbar-thumb{background:var(--o)}
+::selection{background:var(--o);color:#fff}
+
+/* ═══ LOGIN SCREEN ═══ */
+.ls-wrap{position:fixed;inset:0;background:var(--navy);z-index:9000;display:flex;align-items:center;justify-content:center;transition:opacity .4s}
+.ls-wrap.hidden{opacity:0;pointer-events:none}
+.ls-box{background:var(--w);width:100%;max-width:440px;border-top:4px solid var(--o);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.ls-head{background:var(--navy);padding:28px 32px 24px;text-align:center}
+.ls-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px}
+.ls-hex{width:38px;height:38px;background:var(--o);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.ls-name{font-size:1.45rem;font-weight:700;letter-spacing:.5px;color:#fff}
+.ls-name span{color:var(--o3)}
+.ls-tag{font-family:'JetBrains Mono',monospace;font-size:.44rem;letter-spacing:2px;color:rgba(255,193,100,.55);text-transform:uppercase}
+.ls-tabs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.08)}
+.ls-tab{padding:14px 8px;text-align:center;cursor:pointer;border:none;background:transparent;border-bottom:3px solid transparent;transition:all .18s;color:rgba(255,255,255,.38)}
+.ls-tab:hover{background:rgba(255,255,255,.05);color:rgba(255,255,255,.65)}
+.ls-tab.on{color:#fff;border-bottom-color:var(--o)}
+.ls-tab-ico{font-size:1.3rem;display:block;margin-bottom:5px}
+.ls-tab-lbl{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase}
+.ls-body{padding:26px 32px 30px}
+.ls-field{margin-bottom:14px}
+.ls-lbl{display:block;font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:1px;text-transform:uppercase;color:var(--sl);margin-bottom:5px}
+.ls-inp{width:100%;border:1.5px solid var(--brd);background:var(--w);color:var(--k);font-family:'Space Grotesk',sans-serif;font-size:.88rem;padding:10px 13px;outline:none;transition:border-color .18s}
+.ls-inp:focus{border-color:var(--o)}
+.ls-btn{width:100%;padding:11px;background:var(--o);color:#fff;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:600;letter-spacing:.5px;transition:background .18s;margin-top:4px}
+.ls-btn:hover{background:var(--o2)}
+.ls-err{font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--r);margin-top:10px;text-align:center;min-height:16px;letter-spacing:.3px}
+.ls-hint{font-family:'JetBrains Mono',monospace;font-size:.56rem;color:var(--fog);margin-top:12px;text-align:center;line-height:1.65;letter-spacing:.3px;background:var(--off);padding:10px;border:1px dashed var(--brd)}
+.ls-tri{display:flex;height:4px}
+.ls-tri div{flex:1}
+
+/* ═══ HEADER ═══ */
+#hdr{position:sticky;top:0;z-index:800;background:var(--navy);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;border-bottom:3px solid var(--o)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-hex{width:30px;height:30px;background:var(--o);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0}
+.logo-n{font-size:1.08rem;font-weight:700;letter-spacing:.5px;color:#fff}
+.logo-n span{color:var(--o3)}
+.logo-s{font-family:'JetBrains Mono',monospace;font-size:.42rem;letter-spacing:2px;color:rgba(255,193,100,.55);text-transform:uppercase}
+nav{display:flex}
+nav a{font-size:.66rem;font-weight:600;letter-spacing:.3px;color:rgba(255,255,255,.45);text-decoration:none;padding:0 13px;height:60px;display:flex;align-items:center;border-bottom:3px solid transparent;margin-bottom:-3px;transition:all .18s;white-space:nowrap}
+nav a:hover{color:#fff;background:rgba(255,255,255,.05)}
+nav a.on{color:#fff;border-bottom-color:var(--o)}
+.admin-nav{display:none}
+body.role-admin .admin-nav{display:flex}
+body.role-user .admin-nav{display:flex}
+/* admin-only-nav: never shown to company users */
+.admin-only-nav{display:none}
+body.role-admin .admin-only-nav{display:flex}
+.hdr-r{display:flex;align-items:center;gap:12px}
+.sync-indicator{display:flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:1px;color:rgba(255,255,255,.3);text-transform:uppercase}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);flex-shrink:0;transition:background .4s}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.sync-dot.pulsing{animation:pulse 1.2s ease-in-out infinite}
+.user-pill{display:flex;align-items:center;gap:7px;padding:5px 12px;border:1px solid rgba(255,255,255,.15);font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.user-pill-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+body.role-admin .user-pill-dot{background:var(--o)}
+body.role-user .user-pill-dot{background:#4ade80}
+.logout-btn{font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:1px;text-transform:uppercase;padding:6px 11px;background:transparent;color:rgba(255,255,255,.38);border:1px solid rgba(255,255,255,.13);cursor:pointer;transition:all .18s}
+.logout-btn:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+
+/* ═══ TICKER ═══ */
+.ticker{background:var(--o);padding:5px 2rem;display:flex;align-items:center;gap:10px;overflow:hidden}
+.tk-lbl{font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:2px;color:#fff;background:rgba(0,0,0,.22);padding:2px 7px;flex-shrink:0;text-transform:uppercase}
+.tk-c{font-family:'JetBrains Mono',monospace;font-size:.57rem;letter-spacing:.8px;color:#fff;animation:tk 35s linear infinite;white-space:nowrap}
+@keyframes tk{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ═══ HERO ═══ */
+.hero{background:var(--navy);color:#fff;padding:44px 2rem 38px;position:relative;overflow:hidden}
+.hero::before{content:'INDIA';position:absolute;right:-30px;top:-20px;font-size:9rem;font-weight:800;color:rgba(255,107,0,.05);pointer-events:none;letter-spacing:10px}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#FF9933 33.33%,#fff 33.33%,#fff 66.67%,#138808 66.67%)}
+.h-eye{font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:3px;text-transform:uppercase;color:var(--o3);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.h-eye::before{content:'';width:14px;height:2px;background:var(--o);display:inline-block}
+.h-ttl{font-size:clamp(2rem,4.5vw,3.5rem);font-weight:800;letter-spacing:-1.5px;line-height:1.05;color:#fff;margin-bottom:12px}
+.h-ttl em{color:var(--o3);font-style:normal}
+.h-hin{display:block;font-size:clamp(.85rem,1.8vw,1.1rem);font-weight:300;color:rgba(255,255,255,.28);letter-spacing:3px;margin-top:4px}
+.h-sub{font-size:.86rem;font-weight:300;color:rgba(255,255,255,.5);max-width:480px;line-height:1.7;margin-bottom:26px}
+.stat-strip{display:flex;gap:0;border:1px solid rgba(255,255,255,.1);width:fit-content;overflow:hidden}
+.ssc{padding:12px 18px;border-right:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);min-width:88px}
+.ssc:last-child{border-right:none}
+.sn{font-size:1.6rem;font-weight:800;letter-spacing:-1px;line-height:1;color:#fff}
+.sn.og{color:var(--o3)}.sn.gr{color:#4ade80}
+.sll{font-family:'JetBrains Mono',monospace;font-size:.46rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-top:3px}
+
+/* ═══ FILTER BAR ═══ */
+.fbar{background:var(--w);border-bottom:1px solid var(--brd);padding:11px 2rem;display:flex;gap:9px;flex-wrap:wrap;align-items:center;position:sticky;top:60px;z-index:700;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.srch{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--brd);background:var(--w);padding:0 11px;transition:border-color .18s}
+.srch:focus-within{border-color:var(--o)}
+.srch svg{color:var(--fog);flex-shrink:0}
+.srch input{background:transparent;border:none;outline:none;font-family:'Space Grotesk',sans-serif;font-size:.82rem;color:var(--k);padding:8px 0;width:100%}
+.srch input::placeholder{color:var(--fog)}
+.fsel{background:var(--w);border:1.5px solid var(--brd);color:var(--char);font-family:'Space Grotesk',sans-serif;font-size:.7rem;font-weight:500;padding:8px 27px 8px 10px;outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23aaa' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;transition:border-color .18s}
+.fsel:focus{border-color:var(--o)}
+.fcnt{font-family:'JetBrains Mono',monospace;font-size:.57rem;letter-spacing:1px;color:var(--sl);white-space:nowrap}
+
+/* ═══ CARDS ═══ */
+.grid{padding:1.5rem 2rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:13px;background:var(--off)}
+.card{background:var(--w);border:1.5px solid var(--brd);cursor:pointer;transition:all .2s;position:relative}
+.card:hover{border-color:var(--o);box-shadow:0 4px 18px rgba(232,93,4,.1);transform:translateY(-2px)}
+.cstripe{height:4px;background:var(--mist)}
+.str-v{background:var(--g)!important}.str-p{background:var(--ab)!important}.str-s{background:var(--r)!important}
+.str-m{background:var(--bl)!important}.str-ai{background:var(--teal)!important}.str-ad{background:var(--o)!important}
+.cbody{padding:17px 19px}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.cname{font-weight:700;font-size:.92rem;color:var(--k);margin-bottom:2px}
+.cmeta{font-family:'JetBrains Mono',monospace;font-size:.51rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--fog)}
+.csc{text-align:right}
+.csn{font-size:1.75rem;font-weight:800;letter-spacing:-1px;line-height:1}
+.se{color:var(--g)}.sg{color:#2E7D32}.sf{color:var(--ab)}.sp2{color:var(--r)}
+.csl{font-family:'JetBrains Mono',monospace;font-size:.45rem;letter-spacing:1px;text-transform:uppercase;color:var(--fog);margin-top:2px}
+.ctags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.ctag{font-family:'JetBrains Mono',monospace;font-size:.51rem;letter-spacing:.5px;padding:2px 6px;border:1px solid;text-transform:uppercase}
+.t1{color:#0D4F2A;border-color:#A5D6B5;background:#F0FAF4}
+.t2{color:#1A3D70;border-color:#9DBCE5;background:#EEF5FF}
+.t3{color:#5C3800;border-color:#F0C18A;background:#FFF8ED}
+.t4{color:#6B0F1A;border-color:#F5A5AD;background:#FFF0F1}
+.gst-ok{font-family:'JetBrains Mono',monospace;font-size:.49rem;letter-spacing:.5px;padding:2px 6px;text-transform:uppercase;color:#0D3B6E;border:1px solid #90CAF9;background:#E8F4FD}
+.cdet{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.dk{font-family:'JetBrains Mono',monospace;font-size:.49rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--fog);margin-bottom:2px}
+.dv{font-size:.75rem;font-weight:600;color:var(--char)}
+.cfoot{display:flex;justify-content:space-between;align-items:center;padding:9px 19px;background:var(--off);border-top:1px solid var(--brd)}
+.sbg{font-family:'JetBrains Mono',monospace;font-size:.53rem;letter-spacing:1px;padding:3px 8px;text-transform:uppercase;font-weight:500}
+.bv{color:#0A5726;background:var(--gbg);border:1px solid #A5D6B5}
+.bp{color:#5C3800;background:var(--abg);border:1px solid #F0C18A}
+.bs{color:#7F0000;background:var(--rbg);border:1px solid #F5A5AD}
+.bm{color:#0D3880;background:var(--blbg);border:1px solid #9DBCE5}
+.bai{color:#0e5e70;background:var(--tealbg);border:1px solid #80cfd8}
+.bad{color:#7c3800;background:#fff0e0;border:1px solid #f0a060}
+.adt{font-family:'JetBrains Mono',monospace;font-size:.51rem;color:var(--fog)}
+.empty-st{grid-column:1/-1;background:var(--w);border:1.5px dashed var(--brd);padding:52px 24px;text-align:center}
+.ei{font-size:2.5rem;margin-bottom:12px;opacity:.25}
+.et{font-size:1.05rem;font-weight:700;color:var(--fog);margin-bottom:4px}
+.es{font-family:'JetBrains Mono',monospace;font-size:.57rem;letter-spacing:1px;color:var(--mist)}
+
+/* ═══ MODAL ═══ */
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.ovl.on{display:flex}
+.modal{background:var(--w);border:1.5px solid var(--brd);width:100%;max-width:760px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.mhdr{background:var(--navy);padding:20px 24px;display:flex;justify-content:space-between;align-items:flex-start;position:sticky;top:0;z-index:2;border-bottom:3px solid var(--o)}
+.mn{font-size:1.02rem;font-weight:700;color:#fff;margin-bottom:3px}
+.ms{font-family:'JetBrains Mono',monospace;font-size:.53rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.38)}
+.mcl{background:none;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.45);cursor:pointer;width:28px;height:28px;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
+.mcl:hover{color:#fff;border-color:var(--o)}
+.mbody{padding:22px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--brd);overflow:hidden;margin-bottom:18px}
+.dc{padding:11px 15px;border-right:1px solid var(--brd);border-bottom:1px solid var(--brd);background:var(--w)}
+.dc:nth-child(even){border-right:none}
+.dc .dk{margin-bottom:3px}.dc .dv{font-size:.81rem;font-weight:600;color:var(--char)}
+.trail-ttl{font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:2px;text-transform:uppercase;color:var(--o);margin-bottom:11px;display:flex;align-items:center;gap:7px}
+.trail-ttl::after{content:'';flex:1;height:1px;background:var(--brd)}
+.ti{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--off)}
+.tdot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.tp{background:var(--g)}.tw{background:var(--ab)}.tf{background:var(--r)}.tinfo{background:var(--teal)}.to{background:var(--o)}
+.te{font-size:.8rem;font-weight:500;color:var(--char);margin-bottom:2px}
+.tm{font-family:'JetBrains Mono',monospace;font-size:.53rem;color:var(--fog)}
+
+/* ═══ ADMIN STATUS EDITOR ═══ */
+.admin-edit{display:none;margin-top:20px;border:1.5px solid rgba(232,93,4,.25);background:rgba(232,93,4,.03);padding:18px}
+body.role-admin .admin-edit{display:block}
+.ae-title{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--o);margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.ae-title::after{content:'';flex:1;height:1px;background:rgba(232,93,4,.2)}
+.ae-label{font-family:'JetBrains Mono',monospace;font-size:.57rem;letter-spacing:1px;text-transform:uppercase;color:var(--sl);display:block;margin-bottom:7px}
+.status-btns{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.sb-btn{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:1px;text-transform:uppercase;padding:7px 13px;border:1.5px solid var(--brd);background:var(--w);color:var(--sl);cursor:pointer;transition:all .18s}
+.sb-btn:hover{border-color:var(--o);color:var(--o)}
+.sb-btn.active-status{font-weight:700;cursor:default}
+.sb-pending{border-color:var(--ab)!important;color:var(--ab)!important;background:var(--abg)!important}
+.sb-audit-in-progress{border-color:var(--teal)!important;color:var(--teal)!important;background:var(--tealbg)!important}
+.sb-audit-done{border-color:var(--o)!important;color:var(--o)!important;background:var(--opale)!important}
+.sb-verified{border-color:var(--g)!important;color:var(--g)!important;background:var(--gbg)!important}
+.sb-msme-verified{border-color:var(--bl)!important;color:var(--bl)!important;background:var(--blbg)!important}
+.sb-suspended{border-color:var(--r)!important;color:var(--r)!important;background:var(--rbg)!important}
+.ae-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.ae-inp{width:100%;border:1.5px solid var(--brd);background:var(--w);color:var(--k);font-family:'Space Grotesk',sans-serif;font-size:.85rem;padding:8px 11px;outline:none;transition:border-color .18s}
+.ae-inp:focus{border-color:var(--o)}
+.ae-inp::placeholder{color:var(--fog)}
+.ae-textarea{width:100%;border:1.5px solid var(--brd);background:var(--w);color:var(--k);font-family:'Space Grotesk',sans-serif;font-size:.82rem;padding:8px 11px;outline:none;resize:vertical;min-height:64px;transition:border-color .18s;margin-bottom:12px}
+.ae-textarea:focus{border-color:var(--o)}
+.ae-save{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:1px;text-transform:uppercase;padding:9px 20px;background:var(--o);color:#fff;border:none;cursor:pointer;transition:background .18s}
+.ae-save:hover{background:var(--o2)}
+.ae-status-msg{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--fog);margin-left:10px;display:inline-block}
+
+/* ═══ ANALYTICS ═══ */
+.awrap{padding:2rem;background:var(--off)}
+.pgh{margin-bottom:24px}
+.pgeye{font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:3px;text-transform:uppercase;color:var(--o);margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.pgeye::before{content:'';width:13px;height:2px;background:var(--o);display:inline-block}
+.pgttl{font-size:1.9rem;font-weight:800;letter-spacing:-1px;color:var(--k);margin-bottom:4px}
+.pgsub{font-size:.82rem;font-weight:300;color:var(--sl)}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:11px;margin-bottom:18px}
+.kb{background:var(--w);border:1.5px solid var(--brd);padding:14px 16px}
+.kb.hlt{background:var(--navy);border-color:var(--o)}
+.kb.hlt .kbl{color:rgba(255,255,255,.38)}.kb.hlt .kbv{color:var(--o3)}.kb.hlt .kbt{color:rgba(255,255,255,.28)}
+.kbl{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:2px;text-transform:uppercase;color:var(--fog);margin-bottom:7px}
+.kbv{font-size:1.95rem;font-weight:800;letter-spacing:-1px;line-height:1;color:var(--k);margin-bottom:4px}
+.kbt{font-family:'JetBrains Mono',monospace;font-size:.56rem;color:var(--sl)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:12px}
+.cbox{background:var(--w);border:1.5px solid var(--brd);padding:16px}
+.chdr{font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:2px;text-transform:uppercase;color:var(--sl);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.chdr::after{content:'';flex:1;height:1px;background:var(--brd)}
+.br{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.brl{font-family:'JetBrains Mono',monospace;font-size:.57rem;color:var(--char);width:100px;flex-shrink:0;text-align:right}
+.brt{flex:1;height:6px;background:var(--lt);overflow:hidden}
+.brf{height:100%;background:var(--o);transition:width .9s cubic-bezier(.16,1,.3,1)}
+.brf.green{background:var(--g)}.brf.navy{background:var(--navy)}.brf.teal{background:var(--teal)}
+.brc{font-family:'JetBrains Mono',monospace;font-size:.57rem;color:var(--sl);width:24px}
+.dwrap{display:flex;gap:18px;align-items:center}
+.dli{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.dld{width:8px;height:8px;flex-shrink:0}
+.dlk{font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:1px;text-transform:uppercase;color:var(--char)}
+.dlp{font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--fog);margin-left:auto;padding-left:8px}
+.atbl{width:100%;border-collapse:collapse}
+.atbl th{padding:8px 12px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--fog);background:var(--off);border-bottom:2px solid var(--brd)}
+.atbl td{padding:9px 12px;border-bottom:1px solid var(--off);font-size:.77rem;font-weight:500;color:var(--char)}
+.atbl tr:hover td{background:var(--opale);cursor:pointer}
+.atbl tr:last-child td{border-bottom:none}
+
+/* ═══ ONBOARD FORM ═══ */
+.fpwrap{padding:2rem;background:var(--off)}
+.flayout{display:grid;grid-template-columns:1fr 320px;gap:16px;max-width:1020px}
+.fcard{background:var(--w);border:1.5px solid var(--brd)}
+.fchdr{background:var(--navy);padding:17px 22px;border-bottom:3px solid var(--o)}
+.fcttl{font-size:1.12rem;font-weight:800;letter-spacing:-.5px;color:#fff;margin-bottom:3px}
+.fcsub{font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:1px;color:rgba(255,255,255,.38)}
+.fcbody{padding:20px}
+.fsec{margin-bottom:20px}
+.fsttl{font-family:'JetBrains Mono',monospace;font-size:.54rem;letter-spacing:2px;text-transform:uppercase;color:var(--o);padding-bottom:8px;border-bottom:2px solid var(--omid);margin-bottom:12px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.frow.full{grid-template-columns:1fr}.frow.tri{grid-template-columns:1fr 1fr 1fr}
+.fl{display:block;font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:1px;text-transform:uppercase;color:var(--sl);margin-bottom:5px}
+.fl em{color:var(--o);font-style:normal}
+.fi,.fsl,.fta{width:100%;background:var(--w);border:1.5px solid var(--brd);color:var(--k);font-family:'Space Grotesk',sans-serif;font-size:.82rem;padding:8px 10px;outline:none;transition:border-color .18s}
+.fi:focus,.fsl:focus,.fta:focus{border-color:var(--o)}
+.fi::placeholder{color:var(--fog)}
+.fsl{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23aaa' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:27px}
+.fta{resize:vertical;min-height:72px}
+.fhint{font-family:'JetBrains Mono',monospace;font-size:.5rem;color:var(--fog);margin-top:3px}
+.cbgrp{display:flex;flex-wrap:wrap;gap:5px}
+.cbi{display:flex;align-items:center;gap:5px;padding:4px 8px;border:1.5px solid var(--brd);cursor:pointer;transition:all .15s;user-select:none}
+.cbi:hover{border-color:var(--omid)}
+.cbi input{display:none}
+.cbi:has(input:checked){border-color:var(--o);background:var(--opale)}
+.cbi:has(input:checked) .cblbl{color:var(--o)}
+.cblbl{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--sl)}
+.rbgrp{display:flex;flex-wrap:wrap;gap:6px}
+.rbi{display:flex;align-items:center;gap:5px;padding:6px 11px;border:1.5px solid var(--brd);cursor:pointer;transition:all .15s}
+.rbi:hover{border-color:var(--omid)}
+.rbi input{display:none}
+.rbi:has(input:checked){border-color:var(--o);background:var(--opale)}
+.rbi:has(input:checked) .rblbl{color:var(--o);font-weight:600}
+.rblbl{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--sl)}
+.fcfoot{padding:13px 22px;border-top:1px solid var(--brd);display:flex;justify-content:space-between;align-items:center;background:var(--off)}
+.btn-o{font-family:'Space Grotesk',sans-serif;font-size:.78rem;font-weight:600;padding:9px 18px;background:var(--o);color:#fff;border:none;cursor:pointer;transition:background .18s}
+.btn-o:hover{background:var(--o2)}
+.btn-g{font-family:'Space Grotesk',sans-serif;font-size:.78rem;padding:8px 15px;background:transparent;color:var(--char);border:1.5px solid var(--brd2);cursor:pointer;transition:all .18s}
+.btn-g:hover{border-color:var(--o);color:var(--o)}
+.fn{font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:1px;color:var(--fog)}
+.aside-card{background:var(--w);border:1.5px solid var(--brd);height:fit-content;position:sticky;top:78px}
+.aside-hdr{background:var(--o);padding:12px 16px}
+.aside-hdr-ttl{font-size:.9rem;font-weight:700;letter-spacing:.5px;color:#fff}
+.aside-body{padding:14px}
+.ai{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--off)}
+.ai:last-child{border-bottom:none}
+.ai-ico{width:27px;height:27px;background:var(--opale);border:1px solid var(--omid);display:flex;align-items:center;justify-content:center;font-size:.78rem;flex-shrink:0}
+.ai-ttl{font-size:.78rem;font-weight:600;color:var(--k);margin-bottom:2px}
+.ai-sub{font-size:.7rem;color:var(--sl);line-height:1.4}
+
+/* ═══ ONBOARD HERO / STEPS ═══ */
+.obhero{background:var(--navy);padding:40px 2rem 32px;position:relative;overflow:hidden;border-bottom:3px solid var(--o)}
+.obhero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#FF9933 33.33%,#fff 33.33%,#fff 66.67%,#138808 66.67%)}
+.stk{display:flex;align-items:center;margin-top:20px;flex-wrap:wrap;gap:6px 0}
+.step{display:flex;align-items:center;gap:7px}
+.snum{width:23px;height:23px;border-radius:50%;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:700;color:rgba(255,255,255,.32);flex-shrink:0;transition:all .3s}
+.snum.act{border-color:var(--o);background:var(--o);color:#fff}
+.snum.dn{border-color:var(--g);background:var(--g);color:#fff}
+.slbl{font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.28);white-space:nowrap;transition:color .3s}
+.step.act .slbl{color:var(--o3)}.step.dn .slbl{color:#4ade80}
+.stline{width:24px;height:2px;background:rgba(255,255,255,.11);margin:0 4px;flex-shrink:0}
+.obs{display:none}.obs.on{display:block}
+.agblk{background:var(--off);border:1.5px solid var(--brd);padding:13px;display:flex;gap:10px;cursor:pointer;margin-top:10px;transition:all .18s}
+.agblk:has(input:checked){border-color:var(--o);background:var(--opale)}
+.agblk input{width:15px;height:15px;accent-color:var(--o);flex-shrink:0;margin-top:2px;cursor:pointer}
+.agtxt{font-size:.79rem;color:var(--char);line-height:1.5}
+.agtxt strong{color:var(--o)}
+.succ-screen{display:none;text-align:center;padding:44px 30px}
+.succ-screen.on{display:block}
+.succ-ico{width:60px;height:60px;border-radius:50%;background:var(--navy);border:3px solid var(--o);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:1.6rem}
+.succ-ttl{font-size:1.55rem;font-weight:800;letter-spacing:-.5px;color:var(--k);margin-bottom:7px}
+.succ-sub{font-size:.83rem;font-weight:300;color:var(--sl);max-width:340px;margin:0 auto 16px;line-height:1.6}
+.ref-box{background:var(--off);border:1.5px solid var(--brd);padding:10px 16px;width:fit-content;margin:0 auto}
+.ref-lbl{font-family:'JetBrains Mono',monospace;font-size:.48rem;letter-spacing:1px;text-transform:uppercase;color:var(--fog);margin-bottom:3px}
+.ref-num{font-family:'JetBrains Mono',monospace;font-size:.82rem;letter-spacing:2px;color:var(--o);font-weight:500}
+
+/* ═══ TOAST ═══ */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--navy);border-left:4px solid var(--o);padding:11px 17px;z-index:9999;display:flex;align-items:center;gap:10px;transform:translateY(60px);opacity:0;transition:all .3s cubic-bezier(.16,1,.3,1);min-width:240px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.toast.on{transform:translateY(0);opacity:1}
+.toast.ok{border-left-color:var(--g)}.toast.err{border-left-color:var(--r)}
+.tmsg{font-family:'JetBrains Mono',monospace;font-size:.63rem;letter-spacing:.5px;color:#fff}
+
+/* ═══ LOADING ═══ */
+.ldg{position:fixed;inset:0;background:var(--navy);z-index:8999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .5s}
+.ldg.out{opacity:0;pointer-events:none}
+.lln{font-size:1.8rem;font-weight:800;letter-spacing:1px;color:#fff}
+.lln span{color:var(--o3)}
+.lsub{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:2.5px;color:rgba(255,255,255,.32);text-transform:uppercase;margin-top:-10px}
+.lbar{width:180px;height:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.lfill{width:40%;height:100%;background:var(--o);animation:lda 1.1s ease-in-out infinite}
+.ltri{display:flex;width:180px;height:5px;margin-top:5px}
+.ltri div{flex:1}
+@keyframes lda{0%{transform:translateX(-200%)}100%{transform:translateX(400%)}}
+.page{display:none}.page.on{display:block}
+@media(max-width:900px){.flayout{grid-template-columns:1fr}.aside-card{position:static}}
+@media(max-width:768px){nav{display:none}.cgrid{grid-template-columns:1fr}.frow,.frow.tri{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="ldg" id="ld"><div class="lln">Vendor<span>Setu</span></div><div class="lsub">Loading portal&hellip;</div><div class="lbar"><div class="lfill"></div></div><div class="ltri"><div style="background:#FF9933"></div><div style="background:#fff"></div><div style="background:#138808"></div></div></div>
+
+<!-- LOGIN SCREEN -->
+<div class="ls-wrap" id="loginWrap">
+  <div class="ls-box">
+    <div class="ls-head" style="padding-bottom:16px">
+      <div class="ls-logo"><div class="ls-hex">VS</div><div><div class="ls-name">Vendor<span>Setu</span></div><div class="ls-tag">India Supplier Audit Portal</div></div></div>
+      <div style="padding:10px 0 4px;text-align:center">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4)">Sign in to your account</div>
+      </div>
+      <!-- Hidden tab elements kept for JS compatibility -->
+      <button id="tab-admin" style="display:none"></button>
+      <button id="tab-user"  style="display:none"></button>
+    </div>
+    <div class="ls-body">
+      <div class="ls-field"><label class="ls-lbl" id="ls-user-lbl">Username</label><input class="ls-inp" type="text" id="ls-user" placeholder="admin" autocomplete="username"></div>
+      <div class="ls-field"><label class="ls-lbl">Password</label><input class="ls-inp" type="password" id="ls-pass" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="ls-btn" onclick="doLogin()">Sign In &rarr;</button>
+      <div class="ls-err" id="ls-err"></div>
+      <div class="ls-hint" id="ls-hint" style="display:none"></div>
+    </div>
+      <div style="padding:0 32px 20px;text-align:center">
+        <button onclick="toggleLoginInfo()" style="font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:1px;text-transform:uppercase;background:none;border:none;color:var(--fog);cursor:pointer;text-decoration:underline;text-underline-offset:3px">How to get access?</button>
+        <div id="login-info" style="display:none;margin-top:10px;background:var(--off);border:1px solid var(--brd);padding:11px;font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--sl);line-height:1.7;text-align:left">
+          <strong style="color:var(--o)">Company Users:</strong> Contact your procurement admin to create your account in the VendorSetu user registry.<br>
+          <strong style="color:var(--o)">Admins:</strong> User accounts are managed in the Google Sheet &rarr; Users tab.
+        </div>
+      </div>
+    <div class="ls-tri"><div style="background:#FF9933"></div><div style="background:#fff;border-top:1px solid #eee"></div><div style="background:#138808"></div></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div id="hdr">
+  <a href="#" class="logo" onclick="Nav('directory');return false">
+    <div class="logo-hex">VS</div>
+    <div><div class="logo-n">Vendor<span>Setu</span></div><div class="logo-s">India Supplier Audit Portal</div></div>
+  </a>
+  <nav>
+    <a href="#" id="n-directory" class="on" onclick="Nav('directory');return false">&#128269; Directory</a>
+    <a href="#" id="n-analytics" onclick="Nav('analytics');return false">&#128202; Analytics</a>
+    <a href="#" id="n-submit" class="admin-only-nav" onclick="Nav('submit');return false">&#43; Add Vendor</a>
+    <a href="#" id="n-onboard" class="admin-nav" onclick="Nav('onboard');return false">&#128640; Get Listed</a>
+  </nav>
+  <div class="hdr-r">
+    <div class="sync-indicator"><div class="sync-dot pulsing" id="sdot"></div><span id="stxt">Connecting&hellip;</span></div>
+    <div class="user-pill"><div class="user-pill-dot"></div><span id="user-label">&mdash;</span></div>
+    <button class="logout-btn" onclick="doLogout()">Sign Out</button>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker"><div class="tk-lbl">&#127470;&#127475; LIVE</div><div class="tk-c">&starf; MAKE IN INDIA &mdash; Empowering verified Indian manufacturers &nbsp;&nbsp; &starf; MSME Udyam vendors get priority listing &nbsp;&nbsp; &starf; BIS &middot; FSSAI &middot; ISO &middot; NABL &middot; WHO-GMP certified suppliers &nbsp;&nbsp; &starf; GST-verified vendors only &nbsp;&nbsp; &starf; IATF 16949 &middot; ZED &middot; AS9100 certified &nbsp;&nbsp; &starf; Atma Nirbhar Bharat supply chain network &nbsp;&nbsp; &starf; MAKE IN INDIA &mdash; Empowering verified Indian manufacturers &nbsp;&nbsp; &starf; MSME Udyam vendors get priority listing &nbsp;&nbsp; &starf; BIS &middot; FSSAI &middot; ISO &middot; NABL &middot; WHO-GMP certified suppliers &nbsp;&nbsp; &starf; GST-verified vendors only &nbsp;&nbsp; &starf; IATF 16949 &middot; ZED &middot; AS9100 certified &nbsp;&nbsp; &starf; Atma Nirbhar Bharat supply chain network</div></div>
+
+<!-- DIRECTORY PAGE -->
+<div class="page on" id="p-directory">
+  <div class="hero">
+    <div class="h-eye">India's Trusted Vendor Network</div>
+    <div class="h-ttl">Find <em>Verified</em> Indian Suppliers<span class="h-hin">&#2357;&#2367;&#2358;&#2381;&#2357;&#2360;&#2344;&#2368;&#2351; &#2310;&#2346;&#2370;&#2352;&#2381;&#2340;&#2367;&#2325;&#2352;&#2381;&#2340;&#2366;</span></div>
+    <div class="h-sub">Pan-India supplier audit network. Every listed vendor is GST-verified, MCA21 cross-checked, and independently audited for quality, financial health, and compliance.</div>
+    <div class="stat-strip">
+      <div class="ssc"><div class="sn gr" id="sv">&mdash;</div><div class="sll">Verified</div></div>
+      <div class="ssc"><div class="sn og" id="sp">&mdash;</div><div class="sll">Pending</div></div>
+      <div class="ssc"><div class="sn og" id="sai">&mdash;</div><div class="sll">In Audit</div></div>
+      <div class="ssc"><div class="sn" id="stot">&mdash;</div><div class="sll">Total</div></div>
+    </div>
+  </div>
+  <div class="fbar">
+    <div class="srch">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="q" placeholder="Search company, state, sector, GSTIN, certification&hellip;" oninput="doFilter()">
+    </div>
+    <select class="fsel" id="fcat" onchange="doFilter()"><option value="">All Sectors</option><option>Automobile &amp; Auto Components</option><option>Textile &amp; Apparel</option><option>Pharmaceuticals &amp; Healthcare</option><option>IT &amp; Software Services</option><option>Steel &amp; Metals</option><option>Food Processing &amp; FMCG</option><option>Construction Materials</option><option>Chemicals &amp; Petrochemicals</option><option>Agriculture &amp; Agri-Tech</option><option>Logistics &amp; Warehousing</option><option>Electronics &amp; Electrical</option><option>Gems &amp; Jewellery</option><option>Defence &amp; Aerospace</option><option>Renewable Energy</option></select>
+    <select class="fsel" id="fstate" onchange="doFilter()"><option value="">All States</option><option>Maharashtra</option><option>Gujarat</option><option>Tamil Nadu</option><option>Karnataka</option><option>Telangana</option><option>Delhi NCR</option><option>Rajasthan</option><option>Uttar Pradesh</option><option>Haryana</option><option>West Bengal</option><option>Punjab</option><option>Madhya Pradesh</option><option>Andhra Pradesh</option><option>Odisha</option><option>Kerala</option><option>Jharkhand</option><option>Chhattisgarh</option><option>Goa</option></select>
+    <select class="fsel" id="fst" onchange="doFilter()"><option value="">All Statuses</option><option>Verified</option><option>MSME Verified</option><option>Audit In Progress</option><option>Audit Done</option><option>Pending</option><option>Suspended</option></select>
+    <select class="fsel" id="fsc" onchange="doFilter()"><option value="0">All Scores</option><option value="90">90+ Excellent</option><option value="75">75+ Good</option><option value="60">60+ Fair</option></select>
+    <span class="fcnt" id="fcnt"></span>
+  </div>
+  <div class="grid" id="grid"><div class="empty-st"><div class="ei">&#127470;&#127475;</div><div class="et">Loading Vendors&hellip;</div><div class="es">Syncing from database</div></div></div>
+</div>
+
+<!-- ANALYTICS PAGE -->
+<div class="page" id="p-analytics">
+  <div class="awrap">
+    <div class="pgh"><div class="pgeye">Backend Intelligence</div><div class="pgttl">India Vendor Analytics</div><div class="pgsub">Live metrics &mdash; sector, state, compliance and full audit pipeline breakdown</div></div>
+    <div class="kgrid">
+      <div class="kb hlt"><div class="kbl">Total Vendors</div><div class="kbv" id="ak-tot">&mdash;</div><div class="kbt">Pan-India network</div></div>
+      <div class="kb"><div class="kbl">Verified</div><div class="kbv" id="ak-ver">&mdash;</div><div class="kbt" id="ak-vt">&mdash;</div></div>
+      <div class="kb"><div class="kbl">Avg Trust Score</div><div class="kbv" id="ak-avg">&mdash;</div><div class="kbt">Portfolio average</div></div>
+      <div class="kb"><div class="kbl">Audit In Progress</div><div class="kbv" id="ak-aip">&mdash;</div><div class="kbt">Being actively audited</div></div>
+      <div class="kb"><div class="kbl">Audit Done</div><div class="kbv" id="ak-ad">&mdash;</div><div class="kbt">Awaiting final approval</div></div>
+      <div class="kb"><div class="kbl">High Risk &lt;60</div><div class="kbv" id="ak-risk">&mdash;</div><div class="kbt">Require attention</div></div>
+    </div>
+    <div class="cgrid">
+      <div class="cbox"><div class="chdr">By Industry Sector</div><div id="cc-cat"></div></div>
+      <div class="cbox"><div class="chdr">Audit Status Pipeline</div><div class="dwrap" id="cc-status"></div></div>
+      <div class="cbox"><div class="chdr">Score Distribution</div><div id="cc-score"></div></div>
+      <div class="cbox"><div class="chdr">Top Certifications</div><div id="cc-cert"></div></div>
+    </div>
+    <div class="cgrid" style="margin-bottom:12px">
+      <div class="cbox"><div class="chdr">Top States by Vendors</div><div id="cc-state"></div></div>
+      <div class="cbox"><div class="chdr">Turnover Distribution (&#8377;)</div><div id="cc-turn"></div></div>
+    </div>
+    <div class="cbox" style="border:1.5px solid var(--brd);background:var(--w)">
+      <div class="chdr" style="padding:14px 16px 0;margin-bottom:0">Recent Audit Activity</div>
+      <div id="cc-act"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD VENDOR PAGE (Admin only) -->
+<div class="page" id="p-submit">
+  <div class="fpwrap">
+    <div class="pgh" style="margin-bottom:20px">
+      <div class="pgeye">Admin Tool</div>
+      <div class="pgttl">Add New Vendor</div>
+      <div class="pgsub">Add a vendor directly to the Suppliers sheet. Data is saved to Google Sheets and auto-synced to the directory.</div>
+    </div>
+    <div class="flayout">
+      <div class="fcard">
+        <div class="fchdr"><div class="fcttl">New Vendor Entry</div><div class="fcsub">Form VS-ADM-001 &middot; Admin Access &middot; VendorSetu India</div></div>
+        <div class="fcbody">
+          <div class="fsec"><div class="fsttl">01 &middot; Company Information</div>
+            <div class="frow"><div><label class="fl">Company Name <em>*</em></label><input class="fi" id="av-name" type="text" placeholder="Tata Steel Ltd."></div><div><label class="fl">Vendor ID (auto-generated)</label><input class="fi" id="av-id" type="text" readonly style="opacity:.5;background:var(--lt)"></div></div>
+            <div class="frow"><div><label class="fl">Industry Sector <em>*</em></label><select class="fsl" id="av-cat" style="width:100%"><option value="">Select sector&hellip;</option><option>Automobile &amp; Auto Components</option><option>Textile &amp; Apparel</option><option>Pharmaceuticals &amp; Healthcare</option><option>IT &amp; Software Services</option><option>Steel &amp; Metals</option><option>Food Processing &amp; FMCG</option><option>Construction Materials</option><option>Chemicals &amp; Petrochemicals</option><option>Agriculture &amp; Agri-Tech</option><option>Logistics &amp; Warehousing</option><option>Electronics &amp; Electrical</option><option>Gems &amp; Jewellery</option><option>Defence &amp; Aerospace</option><option>Renewable Energy</option></select></div><div><label class="fl">State <em>*</em></label><select class="fsl" id="av-state" style="width:100%"><option value="">Select state&hellip;</option><option>Maharashtra</option><option>Gujarat</option><option>Tamil Nadu</option><option>Karnataka</option><option>Telangana</option><option>Delhi NCR</option><option>Rajasthan</option><option>Uttar Pradesh</option><option>Haryana</option><option>West Bengal</option><option>Punjab</option><option>Madhya Pradesh</option><option>Andhra Pradesh</option><option>Odisha</option><option>Kerala</option><option>Jharkhand</option><option>Chhattisgarh</option><option>Goa</option></select></div></div>
+            <div class="frow tri"><div><label class="fl">GSTIN</label><input class="fi" id="av-gst" type="text" placeholder="27AABCT1234A1Z5" maxlength="15"><div class="fhint">15-digit GST Number</div></div><div><label class="fl">PAN Number</label><input class="fi" id="av-pan" type="text" placeholder="AABCT1234A" maxlength="10"></div><div><label class="fl">Udyam / MSME No.</label><input class="fi" id="av-udyam" type="text" placeholder="UDYAM-MH-01-0000001"></div></div>
+            <div class="frow"><div><label class="fl">Contact Email <em>*</em></label><input class="fi" id="av-email" type="email" placeholder="vendor@company.in"></div><div><label class="fl">Website</label><input class="fi" id="av-site" type="url" placeholder="https://company.in"></div></div>
+            <div class="frow full"><label class="fl">Business Description</label><textarea class="fta" id="av-desc" placeholder="Products / services offered, manufacturing capacity, key clients&hellip;"></textarea></div>
+          </div>
+          <div class="fsec"><div class="fsttl">02 &middot; Certifications &amp; Compliance</div>
+            <label class="fl" style="margin-bottom:8px">Active Certifications</label>
+            <div class="cbgrp">
+              <label class="cbi"><input type="checkbox" value="BIS" class="avc"><span class="cblbl">BIS</span></label>
+              <label class="cbi"><input type="checkbox" value="ISO 9001" class="avc"><span class="cblbl">ISO 9001</span></label>
+              <label class="cbi"><input type="checkbox" value="ISO 14001" class="avc"><span class="cblbl">ISO 14001</span></label>
+              <label class="cbi"><input type="checkbox" value="ISO 45001" class="avc"><span class="cblbl">ISO 45001</span></label>
+              <label class="cbi"><input type="checkbox" value="FSSAI" class="avc"><span class="cblbl">FSSAI</span></label>
+              <label class="cbi"><input type="checkbox" value="NABL" class="avc"><span class="cblbl">NABL</span></label>
+              <label class="cbi"><input type="checkbox" value="WHO-GMP" class="avc"><span class="cblbl">WHO-GMP</span></label>
+              <label class="cbi"><input type="checkbox" value="CDSCO" class="avc"><span class="cblbl">CDSCO</span></label>
+              <label class="cbi"><input type="checkbox" value="IATF 16949" class="avc"><span class="cblbl">IATF 16949</span></label>
+              <label class="cbi"><input type="checkbox" value="GeM Listed" class="avc"><span class="cblbl">GeM</span></label>
+              <label class="cbi"><input type="checkbox" value="ZED" class="avc"><span class="cblbl">ZED</span></label>
+              <label class="cbi"><input type="checkbox" value="AS9100" class="avc"><span class="cblbl">AS9100</span></label>
+            </div>
+            <div class="frow" style="margin-top:11px"><div><label class="fl">ESG Rating</label><select class="fsl" id="av-esg" style="width:100%"><option value="">Not assessed</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C+</option><option>C</option></select></div><div><label class="fl">Annual Turnover</label><select class="fsl" id="av-rev" style="width:100%"><option value="">Prefer not to say</option><option>Under &#8377;1 Cr</option><option>&#8377;1&ndash;10 Cr</option><option>&#8377;10&ndash;50 Cr</option><option>&#8377;50&ndash;250 Cr</option><option>&#8377;250&ndash;500 Cr</option><option>&#8377;500 Cr+</option></select></div></div>
+          </div>
+          <div class="fsec"><div class="fsttl">03 &middot; Initial Audit Details</div>
+            <div class="frow"><div><label class="fl">Initial Status</label><select class="fsl" id="av-status" style="width:100%"><option value="Pending">Pending</option><option value="Audit In Progress">Audit In Progress</option><option value="Audit Done">Audit Done</option><option value="Verified">Verified</option><option value="MSME Verified">MSME Verified</option><option value="Suspended">Suspended</option></select></div><div><label class="fl">Trust Score (0&ndash;100)</label><input class="fi" id="av-score" type="number" min="0" max="100" placeholder="0"></div></div>
+            <div class="frow"><label class="fl">Audit Date</label><input class="fi" id="av-adate" type="date"></div>
+            <div class="frow full"><label class="fl">Internal Notes</label><textarea class="fta" id="av-notes" placeholder="Findings, flags, or context for the procurement team&hellip;"></textarea></div>
+          </div>
+        </div>
+        <div class="fcfoot"><div class="fn">* Required fields. Admin use only &mdash; saved directly to Suppliers Sheet.</div><button class="btn-o" onclick="addVendor()">Add Vendor to Sheet &rarr;</button></div>
+      </div>
+      <div class="aside-card">
+        <div class="aside-hdr"><div class="aside-hdr-ttl">&#128203; Admin Checklist</div></div>
+        <div class="aside-body">
+          <div class="ai"><div class="ai-ico">&#127962;</div><div><div class="ai-ttl">MCA21 / ROC Verification</div><div class="ai-sub">Verify CIN on MCA21 portal. Confirm director details and company status before adding.</div></div></div>
+          <div class="ai"><div class="ai-ico">&#129534;</div><div><div class="ai-ttl">GST Compliance</div><div class="ai-sub">Validate GSTIN on GST portal. Check GSTR-1 and GSTR-3B filing history.</div></div></div>
+          <div class="ai"><div class="ai-ico">&#127885;</div><div><div class="ai-ttl">BIS / Standards</div><div class="ai-sub">Verify certifications on MANAK portal for authenticity and validity.</div></div></div>
+          <div class="ai"><div class="ai-ico">&#127807;</div><div><div class="ai-ttl">ESG &amp; CSR</div><div class="ai-sub">Check CSR spending (Sec 135), PCB consents and environmental clearances.</div></div></div>
+          <div class="ai"><div class="ai-ico">&#128176;</div><div><div class="ai-ttl">Financial Health</div><div class="ai-sub">Review CIBIL score, ITR filings (Form 26AS), P&amp;L for last 3 years.</div></div></div>
+          <div class="ai"><div class="ai-ico">&#128269;</div><div><div class="ai-ttl">Set Status Correctly</div><div class="ai-sub">Use <em>Pending</em> for new entries. Change to <em>Audit In Progress</em> once site visit is scheduled.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ONBOARDING PAGE (Admin-accessible) -->
+<div class="page" id="p-onboard">
+  <div class="obhero">
+    <div class="h-eye">Supplier Registration &middot; Apply for Verification</div>
+    <div class="h-ttl" style="margin-bottom:10px">Get Listed on <em>VendorSetu</em></div>
+    <div class="h-sub" style="margin-bottom:18px">Submit your company for verification and get listed as a trusted supplier on India's procurement portal. Our audit team responds within 5 working days.</div>
+    <div class="stk">
+      <div class="step act" id="ss-1"><div class="snum act" id="sc-1">1</div><div class="slbl">Company Info</div></div>
+      <div class="stline"></div>
+      <div class="step" id="ss-2"><div class="snum" id="sc-2">2</div><div class="slbl">Capabilities</div></div>
+      <div class="stline"></div>
+      <div class="step" id="ss-3"><div class="snum" id="sc-3">3</div><div class="slbl">Compliance</div></div>
+      <div class="stline"></div>
+      <div class="step" id="ss-4"><div class="snum" id="sc-4">4</div><div class="slbl">Review &amp; Submit</div></div>
+    </div>
+  </div>
+  <div class="fpwrap" id="obwrap">
+    <div class="flayout">
+      <div class="fcard">
+        <div class="fchdr"><div class="fcttl" id="ob-stitle">Step 1: Company Information</div><div class="fcsub" id="ob-ssub">Legal registration and contact details</div></div>
+
+        <!-- STEP 1 -->
+        <div class="obs on" id="obs-1">
+          <div class="fcbody">
+            <div class="fsec"><div class="fsttl">Registration Details</div>
+              <div class="frow"><div><label class="fl">Legal Company Name <em>*</em></label><input class="fi" id="o-name" type="text" placeholder="Infosys Limited"></div><div><label class="fl">Brand / Trade Name</label><input class="fi" id="o-trade" type="text" placeholder="Infosys"></div></div>
+              <div class="frow tri"><div><label class="fl">Year Established <em>*</em></label><input class="fi" id="o-year" type="number" placeholder="1995" min="1850" max="2025"></div><div><label class="fl">Company Type <em>*</em></label><select class="fsl" id="o-type" style="width:100%"><option value="">Select&hellip;</option><option>Private Limited (Pvt. Ltd.)</option><option>Public Limited (Ltd.)</option><option>LLP</option><option>Partnership Firm</option><option>Sole Proprietorship</option><option>OPC</option><option>Section 8 Company</option><option>PSU / Government</option></select></div><div><label class="fl">CIN Number</label><input class="fi" id="o-cin" type="text" placeholder="U72900KA1981PLC&hellip;" maxlength="21"></div></div>
+              <div class="frow tri"><div><label class="fl">GSTIN <em>*</em></label><input class="fi" id="o-gst" type="text" placeholder="29AABCI1234A1Z5" maxlength="15"><div class="fhint">15-digit GSTIN required</div></div><div><label class="fl">PAN Number <em>*</em></label><input class="fi" id="o-pan" type="text" placeholder="AABCI1234A" maxlength="10"></div><div><label class="fl">Udyam / MSME No.</label><input class="fi" id="o-udyam" type="text" placeholder="UDYAM-KA-01-000001"></div></div>
+              <div class="frow full"><label class="fl">Registered Address <em>*</em></label><textarea class="fta" id="o-addr" style="min-height:58px" placeholder="Building, Street, Area, City &mdash; Pincode"></textarea></div>
+              <div class="frow"><div><label class="fl">State <em>*</em></label><select class="fsl" id="o-state" style="width:100%"><option value="">Select state&hellip;</option><option>Maharashtra</option><option>Gujarat</option><option>Tamil Nadu</option><option>Karnataka</option><option>Telangana</option><option>Delhi NCR</option><option>Rajasthan</option><option>Uttar Pradesh</option><option>Haryana</option><option>West Bengal</option><option>Punjab</option><option>Madhya Pradesh</option><option>Andhra Pradesh</option><option>Odisha</option><option>Kerala</option><option>Jharkhand</option><option>Chhattisgarh</option><option>Goa</option><option>Bihar</option><option>Assam</option><option>Himachal Pradesh</option><option>Uttarakhand</option></select></div><div><label class="fl">PIN Code <em>*</em></label><input class="fi" id="o-pin" type="text" placeholder="560001" maxlength="6"></div></div>
+              <div class="frow"><label class="fl">Website</label><input class="fi" id="o-site" type="url" placeholder="https://company.in"></div>
+            </div>
+            <div class="fsec"><div class="fsttl">Authorised Contact Person</div>
+              <div class="frow"><div><label class="fl">Full Name <em>*</em></label><input class="fi" id="o-contact" type="text" placeholder="Rajesh Kumar Sharma"></div><div><label class="fl">Designation <em>*</em></label><input class="fi" id="o-desg" type="text" placeholder="Director / Head of Sales"></div></div>
+              <div class="frow"><div><label class="fl">Email <em>*</em></label><input class="fi" id="o-email" type="email" placeholder="rajesh@company.in"></div><div><label class="fl">Mobile <em>*</em></label><input class="fi" id="o-phone" type="tel" placeholder="+91 98765 43210"></div></div>
+              <div class="frow"><div><label class="fl">LinkedIn</label><input class="fi" id="o-linkedin" type="url" placeholder="https://linkedin.com/in/&hellip;"></div><div><label class="fl">Alternate Contact</label><input class="fi" id="o-alt" type="tel" placeholder="+91 22 1234 5678"></div></div>
+            </div>
+          </div>
+          <div class="fcfoot"><div class="fn">Step 1 of 4 &middot; * fields required</div><button class="btn-o" onclick="onNext(1)">Next: Capabilities &rarr;</button></div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="obs" id="obs-2">
+          <div class="fcbody">
+            <div class="fsec"><div class="fsttl">Products &amp; Business</div>
+              <div class="frow"><div><label class="fl">Industry Sector <em>*</em></label><select class="fsl" id="o-cat" style="width:100%"><option value="">Select&hellip;</option><option>Automobile &amp; Auto Components</option><option>Textile &amp; Apparel</option><option>Pharmaceuticals &amp; Healthcare</option><option>IT &amp; Software Services</option><option>Steel &amp; Metals</option><option>Food Processing &amp; FMCG</option><option>Construction Materials</option><option>Chemicals &amp; Petrochemicals</option><option>Agriculture &amp; Agri-Tech</option><option>Logistics &amp; Warehousing</option><option>Electronics &amp; Electrical</option><option>Gems &amp; Jewellery</option><option>Defence &amp; Aerospace</option><option>Renewable Energy</option></select></div><div><label class="fl">Annual Turnover</label><select class="fsl" id="o-rev" style="width:100%"><option value="">Prefer not to disclose</option><option>Under &#8377;1 Cr</option><option>&#8377;1&ndash;10 Cr</option><option>&#8377;10&ndash;50 Cr</option><option>&#8377;50&ndash;250 Cr</option><option>&#8377;250&ndash;500 Cr</option><option>&#8377;500 Cr+</option></select></div></div>
+              <div class="frow"><div><label class="fl">Total Employees</label><select class="fsl" id="o-emp" style="width:100%"><option value="">Select&hellip;</option><option>1&ndash;10</option><option>11&ndash;50</option><option>51&ndash;200</option><option>201&ndash;500</option><option>500&ndash;2000</option><option>2000+</option></select></div><div><label class="fl">Export Experience</label><select class="fsl" id="o-exp" style="width:100%"><option value="">Select&hellip;</option><option>India Only</option><option>SAARC Countries</option><option>Middle East &amp; GCC</option><option>Southeast Asia</option><option>Europe</option><option>USA &amp; Canada</option><option>Global</option></select></div></div>
+              <div class="frow full"><label class="fl">Products / Services <em>*</em></label><textarea class="fta" id="o-desc" placeholder="Core products or services, manufacturing capacity, key clients&hellip;"></textarea></div>
+              <div class="frow full"><label class="fl">Top Clients in India (Optional)</label><input class="fi" id="o-clients" type="text" placeholder="e.g. BHEL, Maruti Suzuki, L&amp;T&hellip;"></div>
+            </div>
+            <div class="fsec"><div class="fsttl">Supply &amp; Logistics</div>
+              <label class="fl" style="margin-bottom:7px">Supply Coverage</label>
+              <div class="cbgrp" style="margin-bottom:10px">
+                <label class="cbi"><input type="checkbox" value="Pan India" class="oreg"><span class="cblbl">Pan India</span></label>
+                <label class="cbi"><input type="checkbox" value="North India" class="oreg"><span class="cblbl">North India</span></label>
+                <label class="cbi"><input type="checkbox" value="South India" class="oreg"><span class="cblbl">South India</span></label>
+                <label class="cbi"><input type="checkbox" value="East India" class="oreg"><span class="cblbl">East India</span></label>
+                <label class="cbi"><input type="checkbox" value="West India" class="oreg"><span class="cblbl">West India</span></label>
+                <label class="cbi"><input type="checkbox" value="North East" class="oreg"><span class="cblbl">North East</span></label>
+                <label class="cbi"><input type="checkbox" value="Export" class="oreg"><span class="cblbl">Export</span></label>
+              </div>
+              <div class="frow"><div><label class="fl">Lead Time</label><select class="fsl" id="o-lead" style="width:100%"><option value="">Select&hellip;</option><option>Same Day</option><option>1&ndash;3 working days</option><option>1&ndash;2 weeks</option><option>2&ndash;4 weeks</option><option>1&ndash;2 months</option><option>3+ months</option></select></div><div><label class="fl">Min. Order Value (&#8377;)</label><input class="fi" id="o-moq" type="text" placeholder="e.g. &#8377;50,000"></div></div>
+              <div class="frow"><div><label class="fl">Payment Terms</label><select class="fsl" id="o-pay" style="width:100%"><option value="">Select&hellip;</option><option>100% Advance</option><option>50% Advance / 50% Delivery</option><option>Net 30 Days</option><option>Net 60 Days</option><option>Net 90 Days</option><option>LC / Bank Guarantee</option></select></div><div><label class="fl">GeM Portal Registered?</label><select class="fsl" id="o-gem" style="width:100%"><option value="">Select&hellip;</option><option>Yes &mdash; GeM Seller ID available</option><option>No &mdash; planning to register</option><option>Not applicable</option></select></div></div>
+            </div>
+          </div>
+          <div class="fcfoot"><button class="btn-g" onclick="onPrev(2)">&larr; Back</button><button class="btn-o" onclick="onNext(2)">Next: Compliance &rarr;</button></div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="obs" id="obs-3">
+          <div class="fcbody">
+            <div class="fsec"><div class="fsttl">Certifications &amp; Quality</div>
+              <label class="fl" style="margin-bottom:7px">Current Certifications</label>
+              <div class="cbgrp" style="margin-bottom:12px">
+                <label class="cbi"><input type="checkbox" value="BIS" class="ocert"><span class="cblbl">BIS</span></label>
+                <label class="cbi"><input type="checkbox" value="ISO 9001" class="ocert"><span class="cblbl">ISO 9001</span></label>
+                <label class="cbi"><input type="checkbox" value="ISO 14001" class="ocert"><span class="cblbl">ISO 14001</span></label>
+                <label class="cbi"><input type="checkbox" value="ISO 45001" class="ocert"><span class="cblbl">ISO 45001</span></label>
+                <label class="cbi"><input type="checkbox" value="FSSAI" class="ocert"><span class="cblbl">FSSAI</span></label>
+                <label class="cbi"><input type="checkbox" value="NABL" class="ocert"><span class="cblbl">NABL</span></label>
+                <label class="cbi"><input type="checkbox" value="WHO-GMP" class="ocert"><span class="cblbl">WHO-GMP</span></label>
+                <label class="cbi"><input type="checkbox" value="CDSCO" class="ocert"><span class="cblbl">CDSCO</span></label>
+                <label class="cbi"><input type="checkbox" value="IATF 16949" class="ocert"><span class="cblbl">IATF 16949</span></label>
+                <label class="cbi"><input type="checkbox" value="AS9100" class="ocert"><span class="cblbl">AS9100</span></label>
+                <label class="cbi"><input type="checkbox" value="ZED" class="ocert"><span class="cblbl">ZED</span></label>
+                <label class="cbi"><input type="checkbox" value="SA8000" class="ocert"><span class="cblbl">SA8000</span></label>
+                <label class="cbi"><input type="checkbox" value="None yet" class="ocert"><span class="cblbl">None yet</span></label>
+              </div>
+              <div class="frow"><div><label class="fl">ESG Rating</label><select class="fsl" id="o-esg" style="width:100%"><option value="">Not assessed</option><option>A+</option><option>A</option><option>B+</option><option>B</option><option>C+</option><option>C</option></select></div><div><label class="fl">Quality Management System</label><select class="fsl" id="o-qms" style="width:100%"><option value="">Select&hellip;</option><option>Formal QMS (ISO certified)</option><option>QMS in place (not certified)</option><option>In development</option><option>None</option></select></div></div>
+            </div>
+            <div class="fsec"><div class="fsttl">Legal &amp; Regulatory</div>
+              <label class="fl" style="margin-bottom:7px">Policies in place for:</label>
+              <div class="cbgrp" style="margin-bottom:12px">
+                <label class="cbi"><input type="checkbox" value="POSH" class="opol"><span class="cblbl">POSH</span></label>
+                <label class="cbi"><input type="checkbox" value="Labour Laws" class="opol"><span class="cblbl">Labour Laws</span></label>
+                <label class="cbi"><input type="checkbox" value="Factories Act" class="opol"><span class="cblbl">Factories Act</span></label>
+                <label class="cbi"><input type="checkbox" value="PCB Clearance" class="opol"><span class="cblbl">PCB Clearance</span></label>
+                <label class="cbi"><input type="checkbox" value="Data Privacy" class="opol"><span class="cblbl">IT Act / Privacy</span></label>
+                <label class="cbi"><input type="checkbox" value="CSR (Sec 135)" class="opol"><span class="cblbl">CSR (Sec 135)</span></label>
+                <label class="cbi"><input type="checkbox" value="Anti-Corruption" class="opol"><span class="cblbl">Anti-Corruption</span></label>
+                <label class="cbi"><input type="checkbox" value="Whistleblower" class="opol"><span class="cblbl">Whistleblower</span></label>
+              </div>
+              <div class="frow full"><label class="fl">Past legal / regulatory matters? <em>*</em></label>
+                <div class="rbgrp" style="margin-bottom:8px">
+                  <label class="rbi"><input type="radio" name="olegal" value="No issues"><span class="rblbl">No issues</span></label>
+                  <label class="rbi"><input type="radio" name="olegal" value="Yes &mdash; resolved"><span class="rblbl">Yes &mdash; resolved</span></label>
+                  <label class="rbi"><input type="radio" name="olegal" value="Yes &mdash; ongoing"><span class="rblbl">Yes &mdash; ongoing</span></label>
+                </div>
+              </div>
+              <div class="frow full"><label class="fl">Compliance Notes</label><textarea class="fta" id="o-cnotes" placeholder="Pending certifications, PCB status, regulatory approvals&hellip;"></textarea></div>
+            </div>
+          </div>
+          <div class="fcfoot"><button class="btn-g" onclick="onPrev(3)">&larr; Back</button><button class="btn-o" onclick="onNext(3)">Next: Review &rarr;</button></div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="obs" id="obs-4">
+          <div class="fcbody">
+            <div class="fsec"><div class="fsttl">Application Summary</div><div id="ob-sum" style="background:var(--off);border:1.5px solid var(--brd);padding:14px"></div></div>
+            <div class="fsec"><div class="fsttl">Declarations</div>
+              <label class="agblk"><input type="checkbox" id="od1"><div class="agtxt">I confirm all information is <strong>true, accurate and complete</strong>. False information will result in rejection and blacklisting from the VendorSetu network.</div></label>
+              <label class="agblk"><input type="checkbox" id="od2"><div class="agtxt">I authorise <strong>VendorSetu</strong> to conduct background verification including GSTIN validation, MCA21 check, CIBIL review, and site inspections.</div></label>
+              <label class="agblk"><input type="checkbox" id="od3"><div class="agtxt">I agree to the <strong>VendorSetu Supplier Code of Conduct</strong> and compliance with all applicable Indian laws (Companies Act 2013, GST Act, Labour Laws, IT Act).</div></label>
+            </div>
+          </div>
+          <div class="fcfoot"><button class="btn-g" onclick="onPrev(4)">&larr; Back</button><button class="btn-o" onclick="submitOnboard()">Submit Application &rarr;</button></div>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="succ-screen" id="ob-succ">
+          <div class="succ-ico">&#127881;</div>
+          <div class="succ-ttl">Application Submitted!</div>
+          <div class="succ-sub">Our audit team will review within 5 working days and contact you on the registered email and mobile.</div>
+          <div class="ref-box"><div class="ref-lbl">Reference Number</div><div class="ref-num" id="ob-ref">VS-XXXXXX</div></div>
+          <div style="margin-top:7px;font-family:'JetBrains Mono',monospace;font-size:.49rem;color:var(--fog)">Save this reference for tracking</div>
+          <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">
+            <button class="btn-g" onclick="resetOnboard()">Submit Another</button>
+            <button class="btn-o" onclick="Nav('directory')">View Directory</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ASIDE -->
+      <div class="aside-card">
+        <div class="aside-hdr"><div class="aside-hdr-ttl">&#127470;&#127475; Audit Workflow</div></div>
+        <div class="aside-body">
+          <div class="ai"><div class="ai-ico">&#128236;</div><div><div class="ai-ttl">Application Received</div><div class="ai-sub">Status: <strong>Pending</strong>. Acknowledgement sent.</div></div></div>
+          <div class="ai"><div class="ai-ico">&#128270;</div><div><div class="ai-ttl">Document Verification</div><div class="ai-sub">GSTIN, PAN, CIN checked via GST portal + MCA21.</div></div></div>
+          <div class="ai"><div class="ai-ico" style="background:var(--tealbg);border-color:#80cfd8">&#128736;</div><div><div class="ai-ttl">Audit In Progress</div><div class="ai-sub">Status updated &rarr; <strong style="color:var(--teal)">Audit In Progress</strong>. Site inspection scheduled.</div></div></div>
+          <div class="ai"><div class="ai-ico" style="background:#fff0e0;border-color:#f0a060">&#9989;</div><div><div class="ai-ttl">Audit Done</div><div class="ai-sub">Status &rarr; <strong style="color:var(--o)">Audit Done</strong>. Trust Score assigned. Final admin review.</div></div></div>
+          <div class="ai"><div class="ai-ico" style="background:var(--gbg);border-color:#A5D6B5">&#127942;</div><div><div class="ai-ttl">Verified &amp; Live</div><div class="ai-sub">Status &rarr; <strong style="color:var(--g)">Verified</strong>. Profile goes live on the directory.</div></div></div>
+          <div class="ai"><div class="ai-ico">&#128260;</div><div><div class="ai-ttl">Annual Re-Audit</div><div class="ai-sub">Re-verification every year to maintain Verified status.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VENDOR DETAIL MODAL -->
+<div class="ovl" id="modal">
+  <div class="modal">
+    <div class="mhdr">
+      <div><div class="mn" id="mn"></div><div class="ms" id="ms"></div></div>
+      <button class="mcl" onclick="closeModal()">&#10005;</button>
+    </div>
+    <div class="mbody">
+      <div class="dgrid" id="mgrid"></div>
+      <div class="trail-ttl">Audit Trail</div>
+      <div id="mtrail"></div>
+
+      <!-- ADMIN STATUS EDITOR — only visible when logged in as admin -->
+      <div class="admin-edit" id="adminEdit">
+        <div class="ae-title">&#9998; Admin: Update Vendor Record</div>
+
+        <label class="ae-label">Change Status</label>
+        <div class="status-btns" id="statusBtns">
+          <button class="sb-btn" onclick="selectStatus('Pending')" data-s="Pending">Pending</button>
+          <button class="sb-btn" onclick="selectStatus('Audit In Progress')" data-s="Audit In Progress">Audit In Progress</button>
+          <button class="sb-btn" onclick="selectStatus('Audit Done')" data-s="Audit Done">Audit Done</button>
+          <button class="sb-btn" onclick="selectStatus('Verified')" data-s="Verified">Verified</button>
+          <button class="sb-btn" onclick="selectStatus('MSME Verified')" data-s="MSME Verified">MSME Verified</button>
+          <button class="sb-btn" onclick="selectStatus('Suspended')" data-s="Suspended">Suspended</button>
+        </div>
+
+        <div class="ae-row" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+          <div>
+            <label class="ae-label">Trust Score (0&ndash;100)</label>
+            <input type="number" class="ae-inp" id="ae-score" min="0" max="100" placeholder="75" style="text-align:center;font-size:1.1rem;font-weight:700">
+          </div>
+          <div>
+            <label class="ae-label">Audit Date</label>
+            <input type="date" class="ae-inp" id="ae-adate">
+          </div>
+        </div>
+
+        <label class="ae-label">Auditor Notes</label>
+        <textarea class="ae-textarea" id="ae-notes" placeholder="Findings, observations, corrective actions required, site inspection outcome&hellip;"></textarea>
+
+        <div style="display:flex;align-items:center;gap:10px">
+          <button class="ae-save" onclick="saveVendor()">&#10003; Save Changes to Sheet</button>
+          <span class="ae-status-msg" id="ae-msg"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span class="tmsg" id="tmsg"></span></div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  CONFIGURATION — edit these before deployment
+// ═══════════════════════════════════════════════════════
+var HARDCODED_URL = '';   // Paste your Google Apps Script Web App URL here
+
+// ── Credentials are managed in Google Sheet "Users" tab ──
+// Columns: Username | Password | Role | Name | Active
+// Role values: admin  OR  user
+// Active values: TRUE  OR  FALSE
+// Hardcode fallback only used if Sheet URL not configured
+var FALLBACK_CREDENTIALS = [
+  { user: 'admin',   pass: 'admin123',   role: 'admin', name: 'Administrator' },
+  { user: 'company', pass: 'company123', role: 'user',  name: 'Company User'  }
+];
+var USERS_CACHE = null;  // populated from Google Sheet on login
+
+// Apps Script backend code (shown to admin in console)
+var SCRIPT_CODE = "// ============================================================\n//  VendorSetu \u2014 Google Apps Script Backend v3\n//  SETUP:\n//  1. Open your Google Sheet\n//  2. Extensions > Apps Script > paste this entire code\n//  3. Save (Ctrl+S)\n//  4. Deploy > New Deployment > Web App\n//     Execute as: Me  |  Who has access: Anyone\n//  5. Click Deploy, authorise, copy the Web App URL\n//  6. Paste URL into HARDCODED_URL in the portal HTML file\n// ============================================================\n\nvar SUPPLIERS_SH  = 'Suppliers';\nvar ONBOARDING_SH = 'Onboarding';\nvar USERS_SH      = 'Users';\n\nfunction respond(obj) {\n  return ContentService\n    .createTextOutput(JSON.stringify(obj))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction sheetToArray(ss, sheetName) {\n  var sh = ss.getSheetByName(sheetName);\n  if (!sh) return null;\n  if (sh.getLastRow() < 2) return [];\n  var vals = sh.getDataRange().getValues();\n  var headers = vals[0];\n  var rows = [];\n  for (var i = 1; i < vals.length; i++) {\n    var row = vals[i], obj = {};\n    for (var j = 0; j < headers.length; j++) {\n      obj[headers[j]] = (row[j] instanceof Date) ? row[j].toISOString() : row[j];\n    }\n    rows.push(obj);\n  }\n  return rows;\n}\n\nfunction doGet(e) {\n  try {\n    var action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'get';\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n\n    if (action === 'get') {\n      var rows = sheetToArray(ss, SUPPLIERS_SH);\n      if (rows === null) return respond({ success: false, error: 'Suppliers sheet not found.' });\n      return respond({ success: true, data: rows });\n    }\n\n    if (action === 'getUsers') {\n      var users = sheetToArray(ss, USERS_SH);\n      if (users === null) return respond({ success: false, error: 'Users sheet not found. Create a sheet named \"Users\" with columns: Username, Password, Role, Name, Active' });\n      return respond({ success: true, users: users });\n    }\n\n    return respond({ success: false, error: 'Unknown action: ' + action });\n\n  } catch(err) {\n    return respond({ success: false, error: 'doGet error: ' + err.message });\n  }\n}\n\nfunction doPost(e) {\n  try {\n    var p = JSON.parse(e.postData.contents);\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var now = new Date().toISOString();\n    var uid = String(new Date().getTime()).slice(-6);\n\n    if (p.action === 'updateStatus') {\n      var sh = ss.getSheetByName(SUPPLIERS_SH);\n      if (!sh) return respond({ success: false, error: 'Suppliers sheet not found.' });\n      var vals = sh.getDataRange().getValues();\n      var headers = vals[0];\n      var idCol = headers.indexOf('ID');\n      var statusCol = headers.indexOf('Status');\n      var scoreCol = headers.indexOf('Score');\n      var notesCol = headers.indexOf('Notes');\n      var adateCol = headers.indexOf('AuditDate');\n      for (var i = 1; i < vals.length; i++) {\n        if (String(vals[i][idCol]) === String(p.id)) {\n          if (statusCol >= 0 && p.status) sh.getRange(i+1, statusCol+1).setValue(p.status);\n          if (scoreCol >= 0 && p.score !== '') sh.getRange(i+1, scoreCol+1).setValue(Number(p.score)||0);\n          if (notesCol >= 0 && p.notes !== undefined) sh.getRange(i+1, notesCol+1).setValue(p.notes);\n          if (adateCol >= 0 && p.adate) sh.getRange(i+1, adateCol+1).setValue(p.adate);\n          SpreadsheetApp.flush();\n          return respond({ success: true });\n        }\n      }\n      return respond({ success: false, error: 'Vendor ID not found: ' + p.id });\n    }\n\n    if (p.action === 'addVendor') {\n      var sh = ss.getSheetByName(SUPPLIERS_SH);\n      if (!sh) return respond({ success: false, error: 'Suppliers sheet not found.' });\n      var d = p.data || {}, id = d.id || ('VS-' + uid);\n      sh.appendRow([\n        id,\n        d.name            || '',\n        d.category        || '',\n        d.state           || '',\n        d.gstin           || '',\n        d.email           || '',\n        Number(d.score)   || 0,\n        d.status          || 'Pending',\n        d.certifications  || '',\n        d.esg             || '',\n        d.revenue         || '',\n        d.website         || '',\n        d.description     || '',\n        d.notes           || '',\n        d.auditDate       || '',\n        now\n      ]);\n      SpreadsheetApp.flush();\n      return respond({ success: true, id: id });\n    }\n\n    if (p.action === 'onboard') {\n      var obSh = ss.getSheetByName(ONBOARDING_SH);\n      if (!obSh) {\n        obSh = ss.insertSheet(ONBOARDING_SH);\n        obSh.appendRow(['Ref','Company','Trade','Year','Type','CIN','GSTIN','PAN','Udyam','Address','State','PIN','Website','Contact','Designation','Email','Phone','LinkedIn','Alt','Category','Revenue','Employees','Export','Description','Clients','Regions','LeadTime','MOQ','Payment','GeM','Certifications','ESG','QMS','Policies','Legal','Notes','SubmittedAt','Status']);\n      }\n      var d = p.data || {}, ref = 'VS-' + uid;\n      obSh.appendRow([ref,d.name||'',d.trade||'',d.year||'',d.type||'',d.cin||'',d.gst||'',d.pan||'',d.udyam||'',d.addr||'',d.state||'',d.pin||'',d.site||'',d.contact||'',d.desg||'',d.email||'',d.phone||'',d.linkedin||'',d.alt||'',d.cat||'',d.rev||'',d.emp||'',d.exp||'',d.desc||'',d.clients||'',d.regions||'',d.lead||'',d.moq||'',d.pay||'',d.gem||'',d.certs||'',d.esg||'',d.qms||'',d.policies||'',d.legal||'',d.cnotes||'',now,'Pending Review']);\n      SpreadsheetApp.flush();\n      return respond({ success: true, ref: ref });\n    }\n\n    return respond({ success: false, error: 'Unknown action: ' + p.action });\n\n  } catch(err) {\n    return respond({ success: false, error: 'doPost error: ' + err.message });\n  }\n}\n\n// \u2500\u2500 USERS SHEET SETUP \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n// Create a sheet tab named exactly: Users\n// Row 1 headers (case-sensitive):\n//   Username | Password | Role | Name | Active\n//\n// Example data rows:\n//   admin      | Admin@2024   | admin | Portal Admin        | TRUE\n//   rajesh.k   | Rajesh@123   | user  | Rajesh Kumar        | TRUE\n//   acme_proc  | Acme@567     | user  | ACME Procurement    | TRUE\n//   tata_buyer | Tata@2024    | user  | Tata Buyer Team     | TRUE\n//   old_user   | OldPass      | user  | Former Employee     | FALSE\n//\n// Role: must be exactly  admin  OR  user  (lowercase)\n// Active: TRUE = can login | FALSE = account disabled\n// Changes take effect immediately on next login attempt\n";
+window.SCRIPT_CODE = SCRIPT_CODE;
+console.info('[VendorSetu] Apps Script ready. Run copy(window.SCRIPT_CODE) to copy it.');
+
+window.SCRIPT_CODE = SCRIPT_CODE;
+
+// ═══════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════
+var CFG = { url: HARDCODED_URL || localStorage.getItem('vs_url') || '' };
+var ALL = [];
+var ROLE = '';
+var CURRENT_VENDOR = null;
+var SELECTED_STATUS = '';
+
+// ═══════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════
+setTimeout(function() {
+  document.getElementById('ld').classList.add('out');
+}, 1200);
+
+// ═══════════════════════════════════════════════════════
+//  LOGIN
+// ═══════════════════════════════════════════════════════
+var activeRole = 'admin';
+
+function switchRole(role) {
+  // Role is now auto-detected from credentials — no manual tab needed
+  activeRole = role;
+  document.getElementById('ls-err').textContent = '';
+}
+
+async function doLogin() {
+  var userVal = document.getElementById('ls-user').value.trim();
+  var passVal = document.getElementById('ls-pass').value.trim();
+  var errEl   = document.getElementById('ls-err');
+  var btn     = document.querySelector('.ls-btn');
+  errEl.textContent = '';
+
+  if (!userVal || !passVal) {
+    errEl.textContent = 'Please enter your username and password.';
+    return;
+  }
+
+  btn.textContent = 'Signing in…';
+  btn.disabled = true;
+
+  // Step 1: fetch users from Google Sheet if URL is set
+  if (CFG.url && !USERS_CACHE) {
+    try {
+      var r = await fetch(CFG.url + '?action=getUsers', { redirect: 'follow', mode: 'cors' });
+      if (r.ok) {
+        var txt = await r.text();
+        var parsed = JSON.parse(txt);
+        if (parsed.success && Array.isArray(parsed.users) && parsed.users.length > 0) {
+          USERS_CACHE = parsed.users;
+          console.log('[VendorSetu] Loaded', USERS_CACHE.length, 'users from Sheet');
+        } else {
+          console.warn('[VendorSetu] getUsers response:', parsed);
+        }
+      }
+    } catch(fe) {
+      console.warn('[VendorSetu] Could not fetch Users sheet:', fe.message);
+    }
+  }
+
+  // Step 2: match against Sheet users OR fallback list (no tab selection required)
+  var list  = (USERS_CACHE && USERS_CACHE.length > 0) ? USERS_CACHE : FALLBACK_CREDENTIALS;
+  var found = null;
+
+  for (var i = 0; i < list.length; i++) {
+    var u = list[i];
+    // Normalise field names (Sheet columns vs fallback object keys)
+    var uUser   = String(u.Username || u.user || '').trim();
+    var uPass   = String(u.Password || u.pass || '').trim();
+    var uRole   = String(u.Role     || u.role || '').toLowerCase().trim();
+    var uName   = String(u.Name     || u.name || uUser).trim();
+    var uActive = u.Active;
+    // GAS can return TRUE/FALSE as booleans or the strings "TRUE"/"FALSE"
+    var isActive = (uActive === true || uActive === 'TRUE' || uActive === 'true' || uActive === undefined || uActive === '');
+
+    if (uUser.toLowerCase() === userVal.toLowerCase() && uPass === passVal) {
+      if (!isActive) {
+        errEl.textContent = 'Your account is disabled. Contact your admin.';
+        btn.textContent = 'Sign In →'; btn.disabled = false;
+        return;
+      }
+      if (uRole !== 'admin' && uRole !== 'user') {
+        errEl.textContent = 'Account role is not configured correctly. Contact admin.';
+        btn.textContent = 'Sign In →'; btn.disabled = false;
+        return;
+      }
+      found = { role: uRole, name: uName, user: uUser };
+      break;
+    }
+  }
+
+  if (!found) {
+    errEl.textContent = 'Incorrect username or password. Please try again.';
+    document.getElementById('ls-pass').value = '';
+    btn.textContent = 'Sign In →'; btn.disabled = false;
+    return;
+  }
+
+  // Step 3: apply role and enter the portal
+  ROLE = found.role;
+  document.body.className = 'role-' + ROLE;
+  // Highlight the correct tab visually
+  document.getElementById('tab-admin').classList.toggle('on', ROLE === 'admin');
+  document.getElementById('tab-user').classList.toggle('on',  ROLE === 'user');
+  document.getElementById('user-label').textContent = found.name;
+  document.getElementById('loginWrap').classList.add('hidden');
+
+  // Step 4: load vendor data
+  if (CFG.url) {
+    loadData();
+    setInterval(function() { loadData(true); }, 5 * 60 * 1000);
+  } else {
+    loadDemo();
+  }
+
+  btn.textContent = 'Sign In →'; btn.disabled = false;
+}
+function doLogout() {
+  ROLE = '';
+  ALL = [];
+  USERS_CACHE = null;
+  document.body.className = '';
+  document.getElementById('loginWrap').classList.remove('hidden');
+  document.getElementById('ls-user').value = '';
+  document.getElementById('ls-pass').value = '';
+  document.getElementById('ls-err').textContent = '';
+  switchRole('admin');
+  setSyncStatus('idle');
+}
+
+// ═══════════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════════
+function Nav(p) {
+  document.querySelectorAll('.page').forEach(function(x) { x.classList.remove('on'); });
+  document.querySelectorAll('#hdr nav a').forEach(function(x) { x.classList.remove('on'); });
+  document.getElementById('p-' + p).classList.add('on');
+  document.getElementById('n-' + p).classList.add('on');
+}
+
+// ═══════════════════════════════════════════════════════
+//  SYNC STATUS INDICATOR
+// ═══════════════════════════════════════════════════════
+function setSyncStatus(state) {
+  var dot = document.getElementById('sdot');
+  var txt = document.getElementById('stxt');
+  if (!dot || !txt) return;
+  dot.classList.remove('pulsing');
+  if (state === 'connecting')   { dot.style.background = '#f0a500'; dot.classList.add('pulsing'); txt.textContent = 'Connecting\u2026'; }
+  else if (state === 'live')    { dot.style.background = '#4ade80'; txt.textContent = 'Live'; }
+  else if (state === 'demo')    { dot.style.background = 'rgba(255,255,255,.25)'; txt.textContent = 'Demo Mode'; }
+  else if (state === 'error')   { dot.style.background = '#f87171'; txt.textContent = 'Sync Error'; }
+  else if (state === 'refresh') { dot.style.background = '#60a5fa'; dot.classList.add('pulsing'); txt.textContent = 'Refreshing\u2026'; }
+  else                          { dot.style.background = 'rgba(255,255,255,.2)'; txt.textContent = '\u2014'; }
+}
+
+// ═══════════════════════════════════════════════════════
+//  DATA LOADING
+// ═══════════════════════════════════════════════════════
+async function loadData(silent) {
+  if (!CFG.url) { setSyncStatus('demo'); loadDemo(); return; }
+  setSyncStatus(silent ? 'refresh' : 'connecting');
+  try {
+    var r = await fetch(CFG.url + '?action=get', { redirect: 'follow', mode: 'cors' });
+    if (!r.ok) { setSyncStatus('error'); if (!silent) toast('HTTP ' + r.status + ' — check Script URL', 'err'); loadDemo(); return; }
+    var text = await r.text();
+    var j;
+    try { j = JSON.parse(text); } catch(pe) { setSyncStatus('error'); console.error('Bad response:', text); loadDemo(); return; }
+    if (j.success && j.data !== undefined) {
+      ALL = j.data.filter(function(x) { return x.Name || x.name; }).map(norm);
+      renderCards(ALL); updateStats(); renderAnalytics();
+      setSyncStatus('live');
+      if (!silent) toast('Synced ' + ALL.length + ' vendors \u2713', 'ok');
+    } else {
+      setSyncStatus('error');
+      if (!silent) toast('Sheet error: ' + (j.error || 'Unknown'), 'err');
+      loadDemo();
+    }
+  } catch(err) {
+    setSyncStatus('error');
+    console.error('Fetch error:', err);
+    loadDemo();
+  }
+}
+
+function norm(r) {
+  return {
+    id: r.ID||r.id||'VS-'+Math.random().toString(36).slice(2,8).toUpperCase(),
+    name: r.Name||r.name||'Unknown', cat: r.Category||r.category||'—',
+    state: r.State||r.state||'—', email: r.Email||r.email||'',
+    gstin: r.GSTIN||r.gstin||'', score: parseInt(r.Score||r.score)||0,
+    status: r.Status||r.status||'Pending', certs: r.Certifications||r.certifications||'',
+    esg: r.ESG||r.esg||'', rev: r.Revenue||r.revenue||'', site: r.Website||r.website||'',
+    desc: r.Description||r.description||'', notes: r.Notes||r.notes||'',
+    adate: r.AuditDate||r.auditDate||'', sat: r.SubmittedAt||r.submittedAt||''
+  };
+}
+
+function loadDemo() {
+  setSyncStatus('demo');
+  ALL = [
+    {id:'VS-001',name:'Tata Steel Ltd.',cat:'Steel & Metals',state:'Jharkhand',email:'vendor@tatasteel.com',gstin:'20AAACT1234A1Z5',score:96,status:'Verified',certs:'ISO 9001, ISO 14001, BIS',esg:'A+',rev:'\u20b9500 Cr+',site:'https://tatasteel.com',desc:'World-class flat, long and tubes steel products for auto, infra and general engineering.',notes:'Tata Group \u2014 SEBI listed',adate:'2024-03-10',sat:'2023-09-01T00:00:00Z'},
+    {id:'VS-002',name:'Sun Pharma API Division',cat:'Pharmaceuticals & Healthcare',state:'Telangana',email:'api@sunpharma.com',gstin:'36AABCS9012C1Z1',score:93,status:'Verified',certs:'WHO-GMP, ISO 9001, CDSCO, NABL',esg:'A',rev:'\u20b9500 Cr+',site:'https://sunpharma.com',desc:'Active Pharmaceutical Ingredients \u2014 USFDA registered WHO-GMP facility, Hyderabad.',notes:'USFDA registered',adate:'2024-02-20',sat:'2023-08-10T00:00:00Z'},
+    {id:'VS-003',name:'Bajaj Auto Components',cat:'Automobile & Auto Components',state:'Maharashtra',email:'vendor@bajaj.in',gstin:'27AABCB1234A1Z5',score:94,status:'Verified',certs:'IATF 16949, ISO 9001, BIS',esg:'A',rev:'\u20b9500 Cr+',site:'',desc:'Tier-1 OEM supplier of engine parts, chassis and brakes for Bajaj, Hero and Honda.',notes:'Gold vendor',adate:'2024-03-15',sat:'2023-10-01T00:00:00Z'},
+    {id:'VS-004',name:'Infosys BPM Ltd.',cat:'IT & Software Services',state:'Karnataka',email:'procurement@infosys.com',gstin:'29AABCI1234A1Z5',score:91,status:'Verified',certs:'ISO 27001, ISO 9001, ISO 45001',esg:'A+',rev:'\u20b9500 Cr+',site:'https://infosys.com',desc:'IT outsourcing, digital transformation, ERP and BPM services for enterprise procurement.',notes:'NASSCOM member',adate:'2024-01-28',sat:'2023-07-30T00:00:00Z'},
+    {id:'VS-005',name:'Arvind Textiles Pvt. Ltd.',cat:'Textile & Apparel',state:'Gujarat',email:'trade@arvindtextiles.in',gstin:'24AABCA5678B1Z3',score:88,status:'Verified',certs:'ISO 9001, SA8000, OEKO-TEX',esg:'A+',rev:'\u20b9250\u2013500 Cr',site:'',desc:'Premium denim and shirting fabrics. Certified sustainable cotton. Zero liquid discharge.',notes:'ESG leader',adate:'2024-01-15',sat:'2023-07-20T00:00:00Z'},
+    {id:'VS-006',name:'Dixon Technologies India',cat:'Electronics & Electrical',state:'Uttar Pradesh',email:'prd@dixontechnologies.in',gstin:'09AABCD8024K1Z1',score:90,status:'Verified',certs:'ISO 9001, ISO 14001, BIS, CE Mark',esg:'A',rev:'\u20b9500 Cr+',site:'',desc:'EMS provider \u2014 LED TVs, washing machines, mobile phones. PLI scheme beneficiary.',notes:'PLI approved',adate:'2024-03-01',sat:'2023-08-25T00:00:00Z'},
+    {id:'VS-007',name:'Haldiram Foods International',cat:'Food Processing & FMCG',state:'Delhi NCR',email:'b2b@haldiram.com',gstin:'07AABCH2345F1Z9',score:81,status:'Audit Done',certs:'FSSAI, ISO 22000, HACCP',esg:'B+',rev:'\u20b9500 Cr+',site:'',desc:'India\'s largest snack brand. Namkeens, sweets, ready-to-eat. FSSAI central licence.',notes:'Audit completed 12-Apr-2025. Score: 81. Pending final approval.',adate:'2025-04-12',sat:'2023-05-22T00:00:00Z'},
+    {id:'VS-008',name:'TCI Supply Chain Solutions',cat:'Logistics & Warehousing',state:'Haryana',email:'ops@tciscm.com',gstin:'06AABCT5791J1Z8',score:78,status:'Audit In Progress',certs:'ISO 9001, ISO 14001',esg:'B',rev:'\u20b9250\u2013500 Cr',site:'',desc:'3PL warehousing, express cargo, cold chain. Pan-India 600+ cities. AEO-T1 certified.',notes:'Site inspection scheduled 20-Apr-2025.',adate:'',sat:'2023-03-18T00:00:00Z'},
+    {id:'VS-009',name:'Aditya Birla Chemicals',cat:'Chemicals & Petrochemicals',state:'Gujarat',email:'chem@adityabirla.in',gstin:'24AABCA1357H1Z2',score:67,status:'Pending',certs:'ISO 9001, REACH',esg:'C+',rev:'\u20b950\u2013250 Cr',site:'',desc:'Industrial chemicals, chlor-alkali and specialty chemicals for textile and paper.',notes:'PCB clearance renewal in progress.',adate:'',sat:'2024-02-14T00:00:00Z'},
+    {id:'VS-010',name:'Greenko Energies Pvt. Ltd.',cat:'Renewable Energy',state:'Andhra Pradesh',email:'biz@greenko.in',gstin:'37AABCG9135O1Z2',score:92,status:'Verified',certs:'ISO 9001, ISO 14001, ISO 45001',esg:'A+',rev:'\u20b9500 Cr+',site:'',desc:'Wind, solar and pumped hydro storage. India\'s largest renewable IPP. 8+ GW capacity.',notes:'AEDB certified',adate:'2024-03-12',sat:'2023-09-14T00:00:00Z'},
+    {id:'VS-011',name:'Tanishq \u2014 Titan Company',cat:'Gems & Jewellery',state:'Tamil Nadu',email:'b2b@tanishq.co.in',gstin:'33AABCT3135L1Z4',score:95,status:'Verified',certs:'ISO 9001, BIS Hallmark, RJC',esg:'A',rev:'\u20b9500 Cr+',site:'https://tanishq.co.in',desc:'BIS-hallmarked gold, diamond and platinum jewellery. SEBI listed Tata Group company.',notes:'Tata Group',adate:'2024-02-18',sat:'2023-06-01T00:00:00Z'},
+    {id:'VS-012',name:'Wipro Infrastructure Engg.',cat:'Defence & Aerospace',state:'Karnataka',email:'infra@wipro.com',gstin:'29AABCW2468N1Z9',score:89,status:'Verified',certs:'ISO 9001, AS9100, DRDO Empanelled',esg:'B+',rev:'\u20b9500 Cr+',site:'',desc:'Hydraulic cylinders, actuators for defence OEMs. DRDO and HAL approved.',notes:'DRDO & HAL approved',adate:'2024-01-10',sat:'2023-07-08T00:00:00Z'},
+    {id:'VS-013',name:'Mahindra Agri-Solutions',cat:'Agriculture & Agri-Tech',state:'Maharashtra',email:'agri@mahindra.com',gstin:'27AABCM4680I1Z6',score:84,status:'Verified',certs:'ISO 9001, FSSAI, NABARD Certified',esg:'A',rev:'\u20b950\u2013250 Cr',site:'',desc:'Agri inputs, seeds, crop protection and precision farming. FPO empanelled.',notes:'NABARD rated',adate:'2024-02-01',sat:'2023-07-30T00:00:00Z'},
+    {id:'VS-014',name:'JSW Cement Ltd.',cat:'Construction Materials',state:'Karnataka',email:'trade@jswcement.in',gstin:'29AABCJ7890E1Z3',score:83,status:'Audit In Progress',certs:'ISO 9001, BIS',esg:'B+',rev:'\u20b9500 Cr+',site:'',desc:'OPC, PPC, PSC cement and GGBS for infrastructure and real estate. JSW Group.',notes:'Audit site visit: 18-Apr-2025.',adate:'',sat:'2023-06-15T00:00:00Z'},
+    {id:'VS-015',name:'Chhattisgarh Steel & Alloys',cat:'Steel & Metals',state:'Chhattisgarh',email:'sales@cgsteel.in',gstin:'22AABCC6802M1Z3',score:48,status:'Suspended',certs:'',esg:'C',rev:'\u20b910\u201350 Cr',site:'',desc:'Secondary steel and structural sections for construction projects.',notes:'Suspended \u2014 PCB closure notice pending resolution.',adate:'2023-05-15',sat:'2022-11-10T00:00:00Z'},
+  ];
+  renderCards(ALL); updateStats(); renderAnalytics();
+}
+
+// ═══════════════════════════════════════════════════════
+//  RENDER CARDS
+// ═══════════════════════════════════════════════════════
+function scClass(n) { return n>=90?'se':n>=75?'sg':n>=60?'sf':'sp2'; }
+
+function statusStripe(s) {
+  var m = { 'Verified':'str-v','MSME Verified':'str-m','Pending':'str-p',
+    'Suspended':'str-s','Audit In Progress':'str-ai','Audit Done':'str-ad' };
+  return m[s] || 'str-p';
+}
+function statusBadge(s) {
+  var m = { 'Verified':'bv','MSME Verified':'bm','Pending':'bp',
+    'Suspended':'bs','Audit In Progress':'bai','Audit Done':'bad' };
+  return m[s] || 'bp';
+}
+
+function ctags(str) {
+  if (!str) return '';
+  var cols = ['t1','t2','t3','t4'];
+  return str.split(',').map(function(c,i) {
+    return '<span class="ctag '+cols[i%4]+'">'+c.trim()+'</span>';
+  }).join('');
+}
+
+function renderCards(list) {
+  var g = document.getElementById('grid');
+  document.getElementById('fcnt').textContent = list.length + ' vendors';
+  if (!list.length) {
+    g.innerHTML = '<div class="empty-st"><div class="ei">&#128269;</div><div class="et">No Vendors Found</div><div class="es">Adjust filters to find suppliers</div></div>';
+    return;
+  }
+  g.innerHTML = list.map(function(s, i) {
+    return '<div class="card" onclick="openModal('+i+')">'
+      +'<div class="cstripe '+statusStripe(s.status)+'"></div>'
+      +'<div class="cbody">'
+        +'<div class="ctop">'
+          +'<div style="flex:1;min-width:0"><div class="cname">'+s.name+'</div><div class="cmeta">'+s.id+' \u00b7 '+s.state+'</div></div>'
+          +'<div class="csc" style="flex-shrink:0;margin-left:7px"><div class="csn '+scClass(s.score)+'">'+(s.score||'&mdash;')+'</div><div class="csl">Trust Score</div></div>'
+        +'</div>'
+        +'<div class="ctags">'+ctags(s.certs)+(s.gstin?'<span class="gst-ok">GST &#10003;</span>':'')+'</div>'
+        +'<div class="cdet">'
+          +'<div><div class="dk">Sector</div><div class="dv" style="font-size:.71rem">'+s.cat+'</div></div>'
+          +'<div><div class="dk">ESG</div><div class="dv">'+(s.esg||'N/A')+'</div></div>'
+          +'<div><div class="dk">Turnover</div><div class="dv" style="font-size:.72rem">'+(s.rev||'&mdash;')+'</div></div>'
+          +'<div><div class="dk">GSTIN</div><div class="dv" style="font-family:\'JetBrains Mono\',monospace;font-size:.6rem">'+(s.gstin||'&mdash;')+'</div></div>'
+        +'</div>'
+      +'</div>'
+      +'<div class="cfoot"><span class="sbg '+statusBadge(s.status)+'">'+s.status+'</span>'
+        +'<span class="adt">'+(s.adate?'Audited '+s.adate:'Pending audit')+'</span></div>'
+    +'</div>';
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+//  FILTER
+// ═══════════════════════════════════════════════════════
+function doFilter() {
+  var q  = document.getElementById('q').value.toLowerCase();
+  var fc = document.getElementById('fcat').value;
+  var fs = document.getElementById('fstate').value;
+  var ft = document.getElementById('fst').value;
+  var fm = parseInt(document.getElementById('fsc').value) || 0;
+  renderCards(ALL.filter(function(s) {
+    return (!q || (s.name+s.cat+s.certs+s.state+s.desc+s.gstin).toLowerCase().includes(q))
+      && (!fc || s.cat === fc)
+      && (!fs || s.state === fs)
+      && (!ft || s.status === ft)
+      && s.score >= fm;
+  }));
+}
+
+// ═══════════════════════════════════════════════════════
+//  STATS
+// ═══════════════════════════════════════════════════════
+function updateStats() {
+  var ver = ALL.filter(function(x) { return x.status==='Verified'||x.status==='MSME Verified'; }).length;
+  var pend = ALL.filter(function(x) { return x.status==='Pending'; }).length;
+  var inAudit = ALL.filter(function(x) { return x.status==='Audit In Progress'||x.status==='Audit Done'; }).length;
+  var avg = ALL.length ? Math.round(ALL.reduce(function(a,x){return a+(x.score||0);},0)/ALL.length) : 0;
+  document.getElementById('sv').textContent = ver;
+  document.getElementById('sp').textContent = pend;
+  document.getElementById('sai').textContent = inAudit;
+  document.getElementById('stot').textContent = ALL.length;
+}
+
+// ═══════════════════════════════════════════════════════
+//  MODAL
+// ═══════════════════════════════════════════════════════
+var _modalList = [];
+
+function getCurr() {
+  var q  = document.getElementById('q').value.toLowerCase();
+  var fc = document.getElementById('fcat').value;
+  var fs = document.getElementById('fstate').value;
+  var ft = document.getElementById('fst').value;
+  var fm = parseInt(document.getElementById('fsc').value) || 0;
+  return ALL.filter(function(s) {
+    return (!q||(s.name+s.cat+s.certs+s.state+s.gstin).toLowerCase().includes(q))
+      &&(!fc||s.cat===fc)&&(!fs||s.state===fs)&&(!ft||s.status===ft)&&s.score>=fm;
+  });
+}
+
+function openModal(idx) {
+  _modalList = getCurr();
+  var s = _modalList[idx]; if (!s) return;
+  CURRENT_VENDOR = s;
+
+  document.getElementById('mn').textContent = s.name;
+  document.getElementById('ms').textContent = s.id + ' \u00b7 ' + s.cat + ' \u00b7 ' + s.state;
+
+  var bg = statusBadge(s.status);
+  var rows = [
+    ['Trust Score','<span class="csn '+scClass(s.score)+'" style="font-size:1.35rem">'+(s.score||'&mdash;')+'</span>'],
+    ['Status','<span class="sbg '+bg+'">'+s.status+'</span>'],
+    ['Sector', s.cat], ['State', s.state||'&mdash;'],
+    ['GSTIN', s.gstin ? '<span style="font-family:\'JetBrains Mono\',monospace;font-size:.75rem">'+s.gstin+'</span>' : 'Not provided'],
+    ['Email', s.email||'&mdash;'],
+    ['Website', s.site ? '<a href="'+s.site+'" target="_blank" style="color:var(--o)">'+s.site+'</a>' : '&mdash;'],
+    ['ESG Rating', s.esg||'Not assessed'], ['Turnover', s.rev||'&mdash;'],
+    ['Certifications', s.certs||'None on record'],
+    ['Last Audit', s.adate||'Pending'],
+    ['Submitted', (s.sat||'').slice(0,10)||'&mdash;']
+  ];
+  if (s.desc) rows.push(['Description', s.desc]);
+  document.getElementById('mgrid').innerHTML = rows.map(function(r) {
+    return '<div class="dc"><div class="dk">'+r[0]+'</div><div class="dv">'+r[1]+'</div></div>';
+  }).join('');
+
+  var tr = [];
+  if (s.sat) tr.push({c:'tw',e:'Vendor submitted for audit on VendorSetu',m:(s.sat||'').slice(0,10)+' \u00b7 Application received'});
+  if (s.gstin) tr.push({c:'tw',e:'GSTIN &amp; PAN verified via GST portal + MCA21',m:'Government database cross-check complete'});
+  if (s.status==='Audit In Progress') tr.push({c:'tinfo',e:'Audit In Progress &mdash; site inspection underway',m:s.notes||'Auditor visit scheduled'});
+  if (s.adate) tr.push({c:'to',e:'On-site / virtual audit completed',m:s.adate+' \u00b7 Trust Score: '+s.score+'/100'});
+  if (s.status==='Audit Done') tr.push({c:'to',e:'Audit Done &mdash; Trust Score assigned. Awaiting final admin approval',m:s.notes||'Pending verification'});
+  if (s.status==='Verified') tr.push({c:'tp',e:'Vendor approved \u2014 VendorSetu Verified badge issued',m:'Listed on trusted supplier directory'});
+  if (s.status==='MSME Verified') tr.push({c:'tp',e:'Udyam certificate validated \u2014 MSME priority listing',m:'Ministry of MSME database verified'});
+  if (s.status==='Suspended') tr.push({c:'tf',e:'Vendor suspended \u2014 corrective action required',m:'Pending resolution before reinstatement'});
+  if (s.notes && s.status!=='Audit In Progress' && s.status!=='Audit Done') tr.push({c:'tw',e:'Auditor note: '+s.notes,m:'VendorSetu audit team annotation'});
+
+  document.getElementById('mtrail').innerHTML = tr.map(function(t) {
+    return '<div class="ti"><div class="tdot '+t.c+'"></div><div><div class="te">'+t.e+'</div><div class="tm">'+t.m+'</div></div></div>';
+  }).join('');
+
+  // Populate admin editor
+  SELECTED_STATUS = s.status;
+  document.getElementById('ae-score').value = s.score || '';
+  document.getElementById('ae-adate').value = s.adate || '';
+  document.getElementById('ae-notes').value = s.notes || '';
+  document.getElementById('ae-msg').textContent = '';
+  updateStatusButtons(s.status);
+
+  document.getElementById('modal').classList.add('on');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('on');
+  CURRENT_VENDOR = null;
+}
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+});
+
+function openModalById(id) {
+  var idx = ALL.findIndex(function(x) { return x.id === id; });
+  if (idx < 0) return;
+  _modalList = ALL;
+  openModal(idx);
+  Nav('directory');
+}
+
+// ═══════════════════════════════════════════════════════
+//  ADMIN: STATUS EDITOR
+// ═══════════════════════════════════════════════════════
+var STATUS_STYLES = {
+  'Pending':           'sb-pending',
+  'Audit In Progress': 'sb-audit-in-progress',
+  'Audit Done':        'sb-audit-done',
+  'Verified':          'sb-verified',
+  'MSME Verified':     'sb-msme-verified',
+  'Suspended':         'sb-suspended'
+};
+
+function updateStatusButtons(current) {
+  document.querySelectorAll('.sb-btn').forEach(function(btn) {
+    var s = btn.getAttribute('data-s');
+    btn.className = 'sb-btn ' + (STATUS_STYLES[s] || '');
+    if (s === current) btn.classList.add('active-status');
+  });
+}
+
+function selectStatus(s) {
+  SELECTED_STATUS = s;
+  updateStatusButtons(s);
+}
+
+async function saveVendor() {
+  if (!CURRENT_VENDOR) { toast('No vendor selected', 'err'); return; }
+  var msg = document.getElementById('ae-msg');
+  var score = document.getElementById('ae-score').value;
+  var notes = document.getElementById('ae-notes').value;
+  var adate = document.getElementById('ae-adate').value;
+
+  // Update local data immediately
+  var idx = ALL.findIndex(function(x) { return x.id === CURRENT_VENDOR.id; });
+  if (idx >= 0) {
+    ALL[idx].status = SELECTED_STATUS;
+    if (score !== '') ALL[idx].score = parseInt(score);
+    ALL[idx].notes = notes;
+    ALL[idx].adate = adate;
+    renderCards(getCurr()); updateStats(); renderAnalytics();
+    // Refresh modal
+    _modalList = getCurr();
+  }
+
+  msg.textContent = 'Saving\u2026';
+
+  if (!CFG.url) {
+    msg.textContent = '\u2713 Saved locally (configure Sheet URL to persist)';
+    toast('Status updated locally \u2014 no Sheet URL configured', 'ok');
+    return;
+  }
+
+  try {
+    var r = await fetch(CFG.url, {
+      method: 'POST', redirect: 'follow', mode: 'cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'updateStatus',
+        id: CURRENT_VENDOR.id,
+        status: SELECTED_STATUS,
+        score: score,
+        notes: notes,
+        adate: adate
+      })
+    });
+    var text = await r.text();
+    var j; try { j = JSON.parse(text); } catch(pe) { throw new Error('Invalid response'); }
+    if (j.success) {
+      msg.textContent = '\u2713 Saved to Google Sheet';
+      toast('Vendor updated: '+SELECTED_STATUS, 'ok');
+    } else {
+      msg.textContent = '! Error: ' + (j.error || 'Unknown');
+      toast('Save error: ' + (j.error || 'Unknown'), 'err');
+    }
+  } catch(err) {
+    msg.textContent = '! Failed: ' + err.message;
+    toast('Save failed: ' + err.message, 'err');
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  ANALYTICS
+// ═══════════════════════════════════════════════════════
+function renderAnalytics() {
+  var s = ALL; if (!s.length) return;
+  var ver  = s.filter(function(x){return x.status==='Verified'||x.status==='MSME Verified';}).length;
+  var pend = s.filter(function(x){return x.status==='Pending';}).length;
+  var susp = s.filter(function(x){return x.status==='Suspended';}).length;
+  var aip  = s.filter(function(x){return x.status==='Audit In Progress';}).length;
+  var ad   = s.filter(function(x){return x.status==='Audit Done';}).length;
+  var avg  = Math.round(s.reduce(function(a,x){return a+(x.score||0);},0)/s.length);
+  var risk = s.filter(function(x){return x.score<60;}).length;
+
+  document.getElementById('ak-tot').textContent = s.length;
+  document.getElementById('ak-ver').textContent = ver;
+  document.getElementById('ak-vt').textContent = ver+' of '+s.length+' verified';
+  document.getElementById('ak-avg').textContent = avg;
+  document.getElementById('ak-aip').textContent = aip;
+  document.getElementById('ak-ad').textContent = ad;
+  document.getElementById('ak-risk').textContent = risk;
+
+  // Category bar
+  var cats = {}; s.forEach(function(x){cats[x.cat]=(cats[x.cat]||0)+1;});
+  var mc = Math.max.apply(null, Object.values(cats));
+  document.getElementById('cc-cat').innerHTML = Object.entries(cats).sort(function(a,b){return b[1]-a[1];}).slice(0,8).map(function(e){
+    return '<div class="br"><div class="brl" style="font-size:.54rem">'+e[0].split('&')[0].trim()+'</div><div class="brt"><div class="brf" style="width:'+e[1]/mc*100+'%"></div></div><div class="brc">'+e[1]+'</div></div>';
+  }).join('');
+
+  // Status donut — all 6 statuses
+  var tot = s.length, r = 46, cx = 58, cy = 58, circ = 2*Math.PI*r;
+  var dd = [
+    {l:'Verified', n:ver, c:'#0a6e2e'},
+    {l:'Audit Done', n:ad, c:'#e85d04'},
+    {l:'Audit In Progress', n:aip, c:'#0e7490'},
+    {l:'Pending', n:pend, c:'#7b5e00'},
+    {l:'Suspended', n:susp, c:'#b71c1c'}
+  ];
+  var off = 0;
+  var segs = dd.map(function(d) {
+    var pct = tot ? d.n/tot : 0, dash = pct*circ;
+    var seg = Object.assign({}, d, {dash:dash, gap:circ-dash, off:off});
+    off += dash; return seg;
+  });
+  document.getElementById('cc-status').innerHTML =
+    '<svg width="116" height="116" viewBox="0 0 116 116" style="flex-shrink:0">'
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#f0ece5" stroke-width="13"/>'
+    +segs.map(function(sg){
+      return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+sg.c+'" stroke-width="13" stroke-dasharray="'+sg.dash+' '+sg.gap+'" stroke-dashoffset="'+(-(sg.off)+circ/4)+'" transform="rotate(-90 '+cx+' '+cy+')" />';
+    }).join('')
+    +'<text x="'+cx+'" y="'+(cy+2)+'" text-anchor="middle" dy=".3em" fill="#0f0f0f" font-family="Space Grotesk" font-size="17" font-weight="800">'+tot+'</text>'
+    +'<text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" fill="#aaa" font-family="JetBrains Mono" font-size="6">VENDORS</text>'
+    +'</svg>'
+    +'<div style="flex:1">'+dd.map(function(d){
+      return '<div class="dli"><div class="dld" style="background:'+d.c+'"></div><span class="dlk">'+d.l+'</span><span class="dlp">'+d.n+' ('+Math.round(tot?d.n/tot*100:0)+'%)</span></div>';
+    }).join('')+'</div>';
+
+  // Score dist
+  var sb = [{l:'90\u2013100',n:s.filter(function(x){return x.score>=90;}).length},
+    {l:'75\u201389',n:s.filter(function(x){return x.score>=75&&x.score<90;}).length},
+    {l:'60\u201374',n:s.filter(function(x){return x.score>=60&&x.score<75;}).length},
+    {l:'Below 60',n:s.filter(function(x){return x.score<60;}).length}];
+  var ms = Math.max.apply(null, sb.map(function(b){return b.n;}));
+  document.getElementById('cc-score').innerHTML = sb.map(function(b){
+    return '<div class="br"><div class="brl">'+b.l+'</div><div class="brt"><div class="brf navy" style="width:'+b.n/ms*100+'%"></div></div><div class="brc">'+b.n+'</div></div>';
+  }).join('');
+
+  // Certs
+  var cmap = {}; s.forEach(function(x){(x.certs||'').split(',').forEach(function(c){var t=c.trim();if(t)cmap[t]=(cmap[t]||0)+1;});});
+  var tc = Object.entries(cmap).sort(function(a,b){return b[1]-a[1];}).slice(0,7);
+  var mc2 = tc[0]?tc[0][1]:1;
+  document.getElementById('cc-cert').innerHTML = tc.map(function(e){
+    return '<div class="br"><div class="brl" style="width:90px">'+e[0]+'</div><div class="brt"><div class="brf green" style="width:'+e[1]/mc2*100+'%"></div></div><div class="brc">'+e[1]+'</div></div>';
+  }).join('');
+
+  // States
+  var stmap = {}; s.forEach(function(x){stmap[x.state]=(stmap[x.state]||0)+1;});
+  var ts = Object.entries(stmap).sort(function(a,b){return b[1]-a[1];}).slice(0,7);
+  var ms2 = ts[0]?ts[0][1]:1;
+  document.getElementById('cc-state').innerHTML = ts.map(function(e){
+    return '<div class="br"><div class="brl">'+e[0]+'</div><div class="brt"><div class="brf" style="width:'+e[1]/ms2*100+'%"></div></div><div class="brc">'+e[1]+'</div></div>';
+  }).join('');
+
+  // Turnover
+  var tmap = {'Under \u20b91 Cr':0,'\u20b91\u201310 Cr':0,'\u20b910\u201350 Cr':0,'\u20b950\u2013250 Cr':0,'\u20b9250\u2013500 Cr':0,'\u20b9500 Cr+':0};
+  s.forEach(function(x){var rv=x.rev||'';if(rv.includes('Under'))tmap['Under \u20b91 Cr']++;else if(rv.includes('1\u201310'))tmap['\u20b91\u201310 Cr']++;else if(rv.includes('10\u201350'))tmap['\u20b910\u201350 Cr']++;else if(rv.includes('50\u2013250'))tmap['\u20b950\u2013250 Cr']++;else if(rv.includes('250\u2013500'))tmap['\u20b9250\u2013500 Cr']++;else if(rv.includes('500 Cr'))tmap['\u20b9500 Cr+']++;});
+  var mt = Math.max.apply(null, Object.values(tmap).concat([1]));
+  document.getElementById('cc-turn').innerHTML = Object.entries(tmap).map(function(e){
+    return '<div class="br"><div class="brl" style="font-size:.54rem">'+e[0]+'</div><div class="brt"><div class="brf navy" style="width:'+e[1]/mt*100+'%"></div></div><div class="brc">'+e[1]+'</div></div>';
+  }).join('');
+
+  // Activity table
+  var rec = ALL.slice().sort(function(a,b){return (b.sat||'').localeCompare(a.sat||'');}).slice(0,10);
+  document.getElementById('cc-act').innerHTML =
+    '<table class="atbl"><thead><tr>'
+    +['VS-ID','Vendor','State','Sector','Score','Status','Submitted'].map(function(h){return '<th>'+h+'</th>';}).join('')
+    +'</tr></thead><tbody>'
+    +rec.map(function(r){
+      return '<tr onclick="openModalById(\''+r.id+'\')">'
+        +'<td style="font-family:\'JetBrains Mono\',monospace;font-size:.57rem;color:var(--fog)">'+r.id+'</td>'
+        +'<td style="font-weight:600">'+r.name+'</td>'
+        +'<td style="font-size:.75rem">'+r.state+'</td>'
+        +'<td style="font-size:.71rem;color:var(--sl)">'+r.cat.split('&')[0].trim()+'</td>'
+        +'<td class="'+scClass(r.score)+'" style="font-family:\'JetBrains Mono\',monospace;font-weight:700">'+(r.score||'&mdash;')+'</td>'
+        +'<td><span class="sbg '+statusBadge(r.status)+'">'+r.status+'</span></td>'
+        +'<td style="font-family:\'JetBrains Mono\',monospace;font-size:.57rem;color:var(--fog)">'+(r.sat||'').slice(0,10)||'&mdash;'+'</td>'
+      +'</tr>';
+    }).join('')
+    +'</tbody></table>';
+}
+
+// ═══════════════════════════════════════════════════════
+//  ONBOARDING FORM
+// ═══════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════
+//  ADD VENDOR (Admin)
+// ═══════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', function() {
+  var avId = document.getElementById('av-id');
+  if (avId) avId.value = 'VS-' + String(Date.now()).slice(-6);
+});
+
+async function addVendor() {
+  var name  = document.getElementById('av-name').value.trim();
+  var email = document.getElementById('av-email').value.trim();
+  var cat   = document.getElementById('av-cat').value;
+  var state = document.getElementById('av-state').value;
+
+  if (!name || !email || !cat || !state) {
+    toast('Fill required fields: Name, Email, Sector, State', 'err');
+    return;
+  }
+
+  var vid   = document.getElementById('av-id').value || ('VS-' + String(Date.now()).slice(-6));
+  var certs = Array.from(document.querySelectorAll('.avc:checked')).map(function(c){return c.value;}).join(', ');
+  var score = parseInt(document.getElementById('av-score').value) || 0;
+  var data  = {
+    id: vid, name: name, email: email, category: cat, state: state,
+    gstin: document.getElementById('av-gst').value,
+    pan:   document.getElementById('av-pan').value,
+    website:      document.getElementById('av-site').value,
+    description:  document.getElementById('av-desc').value,
+    certifications: certs,
+    esg:     document.getElementById('av-esg').value,
+    revenue: document.getElementById('av-rev').value,
+    score:   score,
+    status:  document.getElementById('av-status').value || 'Pending',
+    auditDate: document.getElementById('av-adate').value,
+    notes:   document.getElementById('av-notes').value
+  };
+
+  if (CFG.url) {
+    try {
+      var r = await fetch(CFG.url, {
+        method: 'POST', redirect: 'follow', mode: 'cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'addVendor', data: data })
+      });
+      var txt = await r.text();
+      var j; try { j = JSON.parse(txt); } catch(e) { throw new Error('Bad response from Sheet'); }
+      if (j.success) {
+        toast('Vendor added to Sheet — ID: ' + (j.id || vid), 'ok');
+        resetAddVendor();
+        loadData(true);
+        return;
+      } else {
+        toast('Sheet error: ' + (j.error || 'Unknown'), 'err');
+        return;
+      }
+    } catch(e) {
+      toast('Save failed: ' + e.message, 'err');
+      return;
+    }
+  }
+
+  // No Sheet URL — add locally
+  ALL.push({
+    id: vid, name: name, cat: cat, state: state,
+    email: email, gstin: data.gstin, score: score,
+    status: data.status, certs: certs,
+    esg: data.esg, rev: data.revenue, site: data.website,
+    desc: data.description, notes: data.notes,
+    adate: data.auditDate, sat: new Date().toISOString()
+  });
+  renderCards(ALL); updateStats(); renderAnalytics();
+  toast('Vendor added locally. Configure Sheet URL to persist.', 'ok');
+  resetAddVendor();
+}
+
+function resetAddVendor() {
+  ['av-name','av-gst','av-pan','av-udyam','av-site','av-email','av-desc','av-score','av-adate','av-notes'].forEach(function(id) {
+    var el = document.getElementById(id); if (el) el.value = '';
+  });
+  ['av-cat','av-state','av-esg','av-rev'].forEach(function(id) {
+    var el = document.getElementById(id); if (el) el.value = '';
+  });
+  var st = document.getElementById('av-status'); if (st) st.value = 'Pending';
+  document.querySelectorAll('.avc').forEach(function(c) { c.checked = false; });
+  var avId = document.getElementById('av-id');
+  if (avId) avId.value = 'VS-' + String(Date.now()).slice(-6);
+}
+
+
+var obStep = 1;
+var obMeta = {
+  1:{t:'Step 1: Company Information',s:'Legal registration and contact details'},
+  2:{t:'Step 2: Business Capabilities',s:'Products, services and supply information'},
+  3:{t:'Step 3: Compliance & Certifications',s:'Standards, policies and legal declarations'},
+  4:{t:'Step 4: Review & Submit',s:'Verify all details and submit your application'}
+};
+
+function setObStep(n) {
+  document.getElementById('obs-'+obStep).classList.remove('on');
+  obStep = n;
+  document.getElementById('obs-'+n).classList.add('on');
+  document.getElementById('ob-stitle').textContent = obMeta[n].t;
+  document.getElementById('ob-ssub').textContent = obMeta[n].s;
+  for (var i=1;i<=4;i++) {
+    var s = document.getElementById('ss-'+i), c = document.getElementById('sc-'+i);
+    s.classList.remove('act','dn'); c.classList.remove('act','dn');
+    c.textContent = i < n ? '\u2713' : i;
+    if (i===n){s.classList.add('act');c.classList.add('act');}
+    else if(i<n){s.classList.add('dn');c.classList.add('dn');}
+  }
+  document.getElementById('obwrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function onNext(from) {
+  if (from===1) {
+    var req = ['o-name','o-year','o-type','o-gst','o-pan','o-addr','o-state','o-pin','o-contact','o-desg','o-email','o-phone'];
+    if (req.some(function(id){return !document.getElementById(id).value.trim();})) { toast('Fill all required fields in Step 1','err'); return; }
+    if (document.getElementById('o-gst').value.trim().length !== 15) { toast('GSTIN must be exactly 15 characters','err'); return; }
+    if (document.getElementById('o-pan').value.trim().length !== 10) { toast('PAN must be exactly 10 characters','err'); return; }
+  }
+  if (from===2) {
+    if (!document.getElementById('o-cat').value || !document.getElementById('o-desc').value.trim()) { toast('Select sector and describe your business','err'); return; }
+  }
+  if (from===3) {
+    if (!document.querySelector('input[name="olegal"]:checked')) { toast('Answer the legal compliance question','err'); return; }
+  }
+  if (from===3) buildObSum();
+  setObStep(from+1);
+}
+function onPrev(from) { setObStep(from-1); }
+
+function buildObSum() {
+  var certs = Array.from(document.querySelectorAll('.ocert:checked')).map(function(c){return c.value;}).join(', ')||'None';
+  var pols  = Array.from(document.querySelectorAll('.opol:checked')).map(function(c){return c.value;}).join(', ')||'None';
+  var regs  = Array.from(document.querySelectorAll('.oreg:checked')).map(function(c){return c.value;}).join(', ')||'Not specified';
+  var legal = (document.querySelector('input[name="olegal"]:checked')||{}).value||'\u2014';
+  var rows = [
+    ['Legal Name',document.getElementById('o-name').value],
+    ['Type',document.getElementById('o-type').value],
+    ['State & PIN',document.getElementById('o-state').value+' \u2014 '+document.getElementById('o-pin').value],
+    ['GSTIN',document.getElementById('o-gst').value],
+    ['PAN',document.getElementById('o-pan').value],
+    ['Udyam / MSME',document.getElementById('o-udyam').value||'Not provided'],
+    ['Contact',document.getElementById('o-contact').value+', '+document.getElementById('o-desg').value],
+    ['Email',document.getElementById('o-email').value],
+    ['Mobile',document.getElementById('o-phone').value],
+    ['Sector',document.getElementById('o-cat').value],
+    ['Turnover',document.getElementById('o-rev').value||'Not disclosed'],
+    ['Employees',document.getElementById('o-emp').value||'\u2014'],
+    ['GeM',document.getElementById('o-gem').value||'\u2014'],
+    ['Supply Coverage',regs],
+    ['Certifications',certs],
+    ['ESG',document.getElementById('o-esg').value||'Not assessed'],
+    ['Policies',pols],
+    ['Legal Issues',legal]
+  ];
+  document.getElementById('ob-sum').innerHTML =
+    '<table style="width:100%;border-collapse:collapse">'
+    +rows.map(function(r){
+      return '<tr><td style="padding:5px 0;font-family:\'JetBrains Mono\',monospace;font-size:.54rem;letter-spacing:1px;text-transform:uppercase;color:var(--fog);width:120px;vertical-align:top;padding-right:8px">'+r[0]+'</td>'
+        +'<td style="padding:5px 0;font-size:.78rem;font-weight:500;color:var(--char);border-bottom:1px solid var(--off)">'+(r[1]||'\u2014')+'</td></tr>';
+    }).join('')
+    +'</table>';
+}
+
+async function submitOnboard() {
+  if (!document.getElementById('od1').checked||!document.getElementById('od2').checked||!document.getElementById('od3').checked) { toast('Accept all three declarations','err'); return; }
+  var certs = Array.from(document.querySelectorAll('.ocert:checked')).map(function(c){return c.value;}).join(', ');
+  var pols  = Array.from(document.querySelectorAll('.opol:checked')).map(function(c){return c.value;}).join(', ');
+  var regs  = Array.from(document.querySelectorAll('.oreg:checked')).map(function(c){return c.value;}).join(', ');
+  var legal = (document.querySelector('input[name="olegal"]:checked')||{}).value||'\u2014';
+  var data = {
+    name:document.getElementById('o-name').value, trade:document.getElementById('o-trade').value,
+    year:document.getElementById('o-year').value, type:document.getElementById('o-type').value,
+    cin:document.getElementById('o-cin').value, gst:document.getElementById('o-gst').value,
+    pan:document.getElementById('o-pan').value, udyam:document.getElementById('o-udyam').value,
+    addr:document.getElementById('o-addr').value, state:document.getElementById('o-state').value,
+    pin:document.getElementById('o-pin').value, site:document.getElementById('o-site').value,
+    contact:document.getElementById('o-contact').value, desg:document.getElementById('o-desg').value,
+    email:document.getElementById('o-email').value, phone:document.getElementById('o-phone').value,
+    linkedin:document.getElementById('o-linkedin').value, alt:document.getElementById('o-alt').value,
+    cat:document.getElementById('o-cat').value, rev:document.getElementById('o-rev').value,
+    emp:document.getElementById('o-emp').value, exp:document.getElementById('o-exp').value,
+    desc:document.getElementById('o-desc').value, clients:document.getElementById('o-clients').value,
+    regions:regs, lead:document.getElementById('o-lead').value, moq:document.getElementById('o-moq').value,
+    pay:document.getElementById('o-pay').value, gem:document.getElementById('o-gem').value,
+    certs:certs, esg:document.getElementById('o-esg').value, qms:document.getElementById('o-qms').value,
+    policies:pols, legal:legal, cnotes:document.getElementById('o-cnotes').value
+  };
+  var ref = 'VS-' + String(Date.now()).slice(-6);
+  if (CFG.url) {
+    try {
+      var r = await fetch(CFG.url, { method:'POST', redirect:'follow', mode:'cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'onboard',data:data}) });
+      var j; try { j = JSON.parse(await r.text()); } catch(pe) {}
+      if (j && j.success) ref = j.ref || ref;
+    } catch(e) { console.error('Onboard submit error:', e); }
+  }
+  document.getElementById('obs-4').classList.remove('on');
+  document.getElementById('ob-succ').classList.add('on');
+  document.getElementById('ob-ref').textContent = ref;
+  for (var i=1;i<=4;i++){document.getElementById('sc-'+i).classList.remove('act');document.getElementById('sc-'+i).classList.add('dn');document.getElementById('sc-'+i).textContent='\u2713';document.getElementById('ss-'+i).classList.remove('act');document.getElementById('ss-'+i).classList.add('dn');}
+  toast('Application submitted! Ref: '+ref, 'ok');
+}
+
+function resetOnboard() {
+  ['o-name','o-trade','o-year','o-cin','o-gst','o-pan','o-udyam','o-addr','o-pin','o-site',
+   'o-contact','o-desg','o-email','o-phone','o-linkedin','o-alt','o-desc','o-clients','o-moq','o-cnotes'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
+  ['o-type','o-state','o-cat','o-rev','o-emp','o-exp','o-lead','o-pay','o-gem','o-esg','o-qms'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
+  document.querySelectorAll('.ocert,.opol,.oreg').forEach(function(c){c.checked=false;});
+  document.querySelectorAll('input[name="olegal"]').forEach(function(r){r.checked=false;});
+  ['od1','od2','od3'].forEach(function(id){document.getElementById(id).checked=false;});
+  document.getElementById('ob-succ').classList.remove('on');
+  obStep=1;
+  document.querySelectorAll('.obs').forEach(function(x){x.classList.remove('on');});
+  document.getElementById('obs-1').classList.add('on');
+  for(var i=1;i<=4;i++){var s=document.getElementById('ss-'+i),c=document.getElementById('sc-'+i);s.className='step';c.className='snum';c.textContent=i;}
+  document.getElementById('ss-1').classList.add('act');document.getElementById('sc-1').classList.add('act');
+  document.getElementById('ob-stitle').textContent=obMeta[1].t;
+  document.getElementById('ob-ssub').textContent=obMeta[1].s;
+}
+
+// ═══════════════════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════════════════
+function toggleLoginInfo() {
+  var el = document.getElementById('login-info');
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+var _tt;
+function toast(msg, type) {
+  var el = document.getElementById('toast');
+  document.getElementById('tmsg').textContent = msg;
+  el.className = 'toast on' + (type==='ok'?' ok':type==='err'?' err':'');
+  clearTimeout(_tt);
+  _tt = setTimeout(function(){el.classList.remove('on');}, 3400);
+}
+</script>
+</body>
+</html>
